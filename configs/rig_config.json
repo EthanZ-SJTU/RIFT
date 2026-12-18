@@ -1,0 +1,79 @@
+{
+  "coordinate_system": "opencv_left_camera",
+  "unit": "meter",
+  "image_size": [
+    512,
+    288
+  ],
+  "baseline_m": 0.103119,
+  "source_depth": "left_depth_z_m of the C00 render of every pose",
+  "ultrasonic": {
+    "random_seed": 20260522,
+    "sensor_spacing_m": 0.2,
+    "sensor_y_m": -0.1,
+    "sensor_z_m": 0.0,
+    "shell_delta_m": 0.05,
+    "sensors": [
+      {
+        "sensor_id": 1,
+        "center_m": [
+          -0.1484405,
+          -0.1,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "opening_angle_deg": 12.0,
+        "theta_half_angle_deg": 6.0,
+        "min_range_m": 0.02,
+        "max_range_m": 3.0
+      },
+      {
+        "sensor_id": 2,
+        "center_m": [
+          0.0515595,
+          -0.1,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "opening_angle_deg": 12.0,
+        "theta_half_angle_deg": 6.0,
+        "min_range_m": 0.02,
+        "max_range_m": 3.0
+      },
+      {
+        "sensor_id": 3,
+        "center_m": [
+          0.2515595,
+          -0.1,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "opening_angle_deg": 12.0,
+        "theta_half_angle_deg": 6.0,
+        "min_range_m": 0.02,
+        "max_range_m": 3.0
+      }
+    ]
+  },
+  "noise_model": {
+    "type": "gaussian",
+    "sigma_m": "0.01 + 0.005 * d_clean_m"
+  },
+  "reading_rule": "d_clean_m is the 1st percentile of the sensor-to-surface distances of the pixels inside the cone; no echo when the cone holds no surface within max_range_m",
+  "semantic_classes": {
+    "0": "invalid_invisible",
+    "1": "valid_visible"
+  }
+}

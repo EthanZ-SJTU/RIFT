@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RIFT: Metric Underwater 3D Reconstruction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #e0f2fe;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    header.hero {
+      background: radial-gradient(circle at 15% 15%, #e0f2fe 0%, #f8fafc 45%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 0 44px;
+      text-align: center;
+    }
+    .venue-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 16px;
+    }
+    h1.paper-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.65rem);
+      line-height: 1.2;
+      font-weight: 700;
+      margin: 0 auto 14px;
+      max-width: 960px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      max-width: 820px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; border-color: #cbd5e1; }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn-disabled { opacity: 0.72; cursor: default; }
+
+    /* Sections */
+    section { padding: 52px 0; }
+    section.alt-bg { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    h2.sec-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin: 0 0 10px;
+      letter-spacing: -0.015em;
+    }
+    p.sec-lead {
+      color: var(--muted);
+      margin: 0 0 26px;
+      max-width: 820px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .module-card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--accent-dark); }
+    .module-card p { margin: 0; font-size: 0.93rem; color: var(--muted); }
+
+    /* Video Abstract Placeholder */
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0c4a6e 100%);
+      border: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #f8fafc;
+      text-align: center;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .play-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.2);
+      border: 2px solid #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 1.6rem;
+    }
+    .video-box h3 { margin: 0 0 8px; font-size: 1.25rem; }
+    .video-box p { margin: 0; max-width: 560px; color: #cbd5e1; font-size: 0.94rem; }
+
+    /* Interactive 3D Explorer */
+    .explorer-shell {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 960px) {
+      .explorer-shell { grid-template-columns: 1fr; }
+    }
+    .viewport-wrap {
+      position: relative;
+      background: #0b1120;
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 540px;
+      border: 1px solid #1e293b;
+      box-shadow: var(--shadow);
+    }
+    #three-canvas { width: 100%; height: 100%; min-height: 540px; display: block; }
+    .hud-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .hud-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      pointer-events: auto;
+    }
+    .hud-btn {
+      background: rgba(15, 23, 42, 0.82);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    .hud-btn:hover { background: rgba(2, 132, 199, 0.85); border-color: #38bdf8; }
+    .hud-btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .hud-bottom {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+    .hud-pill {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 6px 10px;
+      border-radius: 8px;
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .loading-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 1px solid #38bdf8;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+      z-index: 5;
+    }
+
+    /* Side Control Panel */
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .panel-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .seg-btn {
+      padding: 6px 4px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .seg-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .timeline-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .play-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .play-btn:hover { background: var(--accent-dark); }
+    input[type="range"].timeline-slider {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .frame-canvas-wrap {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      margin-top: 8px;
+    }
+    #frame-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .telemetry-item {
+      background: var(--surface-alt);
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .method-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .method-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child { text-align: left; font-weight: 600; }
+    thead th {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+    tr.ours-row { background: #f0f9ff; }
+    .best { font-weight: 700; color: #0369a1; }
+
+    /* Figures Gallery */
+    .fig-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .fig-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .fig-card:hover { transform: translateY(-2px); }
+    .fig-card img { width: 100%; height: 220px; object-fit: contain; background: #fff; padding: 8px; display: block; }
+    .fig-cap { padding: 12px 16px; border-top: 1px solid var(--border); font-size: 0.86rem; color: var(--muted); }
+    .fig-cap strong { color: var(--text); display: block; margin-bottom: 3px; }
+
+    /* BibTeX */
+    pre.bibtex {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 18px;
+      border-radius: var(--radius);
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 24px;
+    }
+    #lightbox img { max-width: 95vw; max-height: 88vh; border-radius: 10px; background: #fff; padding: 8px; }
+
+    footer {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="venue-pill">Under Review &middot; Underwater 3D Feed-Forward Reconstruction</div>
+    <h1 class="paper-title">RIFT: Metric Underwater 3D Reconstruction via Dual-Threshold Measurability Gating and Acoustic-Visual Scale Prior</h1>
+    <p class="subtitle">
+      A zero-shot metric underwater 3D reconstruction pipeline combining Depth-Anything-3 with a lightweight Measurability Gate, Pose-Anchored Global Alignment, and a 3-beam Acoustic-Visual Scale Prior.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://github.com/EthanZ-SJTU/RIFT" target="_blank" rel="noopener">
+        <span>GitHub Code</span>
+      </a>
+      <a class="btn" href="#interactive-3d">
+        <span>Interactive 3D Explorer</span>
+      </a>
+      <a class="btn" href="#video-abstract">
+        <span>Video Abstract</span>
+      </a>
+      <a class="btn" href="#results">
+        <span>Benchmarks &amp; Figures</span>
+      </a>
+      <span class="btn btn-disabled" title="Paper PDF link will be added upon release">
+        <span>Paper PDF (Coming Soon)</span>
+      </span>
+    </div>
+  </div>
+</header>
+
+<section id="video-abstract">
+  <div class="container">
+    <h2 class="sec-title">Video Abstract</h2>
+    <p class="sec-lead">Overview of RIFT's underwater measurability gating, pose-anchored scale propagation, and physical pool validation.</p>
+    <!-- Replace this placeholder with <video controls src="assets/video_abstract.mp4"> or an <iframe> embed when ready -->
+    <div class="video-box">
+      <div class="play-badge">&#9654;</div>
+      <h3>Video Abstract Placeholder (16:9)</h3>
+      <p>The narrated video abstract demonstrating underwater feed-forward 3D mapping, 3-beam acoustic ranging, and physical pool trials will be embedded here shortly.</p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="alt-bg">
+  <div class="container">
+    <h2 class="sec-title">Method Overview</h2>
+    <p class="sec-lead">RIFT decouples feed-forward geometric prediction from underwater water-column filtering and metric scale recovery.</p>
+    <div class="card" style="padding: 14px;">
+      <img src="assets/figs/fig_method_overview.png" alt="RIFT Method Overview" style="width:100%; border-radius:8px; display:block;" />
+    </div>
+    <div class="grid-3">
+      <div class="card module-card">
+        <h3>1. Dual-Threshold Measurability Gate (MG)</h3>
+        <p>Lightweight MLP head predicting per-pixel measurability probability from DINOv2-L features in <strong>15.7 ms</strong>, removing turbid water-column floaters without altering upstream depth-network predictions.</p>
+      </div>
+      <div class="card module-card">
+        <h3>2. Pose-Anchored Global Alignment (PA+)</h3>
+        <p>Stabilizes relative scale and rigid camera poses across sliding 8-frame windows via visual-inertial/pose anchoring, preventing long-trajectory drift under low-texture underwater conditions.</p>
+      </div>
+      <div class="card module-card">
+        <h3>3. Acoustic-Visual Scale Prior (ASC + Bayes-VSP)</h3>
+        <p>Fuses 3-beam 12&deg; ultrasonic ranges via trimmed RANSAC and Bayesian visual scale priors, cutting physical pool scale error to <strong>1.36%</strong> (vs. 44&ndash;59% for uncalibrated baselines).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="interactive-3d">
+  <div class="container">
+    <h2 class="sec-title">Interactive 3D Feed-Forward Reconstruction &amp; Trajectory Explorer</h2>
+    <p class="sec-lead">
+      Orbit freely around any reconstructed 3D point cloud (drag to rotate, scroll to zoom, right-drag to pan). Scrub the <strong>Trajectory Timeline</strong> or press <strong>Play</strong> to move the animated camera frustum and 3-beam ultrasonic cones (L/C/R) along the trajectory, synchronized with the real underwater frame.
+    </p>
+
+    <div class="explorer-shell">
+      <div class="viewport-wrap">
+        <div id="loading-badge" class="loading-badge">Loading 3D segment...</div>
+        <div id="three-canvas"></div>
+        <div class="hud-top">
+          <div class="hud-group">
+            <button class="hud-btn active" data-cam="oblique">Oblique</button>
+            <button class="hud-btn" data-cam="top">Top-Down</button>
+            <button class="hud-btn" data-cam="side">Side</button>
+            <button class="hud-btn" data-cam="follow">Follow Camera</button>
+          </div>
+          <div class="hud-group">
+            <button class="hud-btn" id="btn-toggle-frustum">Frustum &amp; Beams: ON</button>
+            <button class="hud-btn" id="btn-reset-cam">Reset View</button>
+          </div>
+        </div>
+        <div class="hud-bottom">
+          <div class="hud-pill">
+            <span>Point Size</span>
+            <input id="pt-size" type="range" min="1" max="6" step="0.5" value="2.5" style="width:90px; accent-color:#38bdf8;" />
+            <span id="pt-size-val">2.5</span>
+          </div>
+          <div class="hud-pill" id="hud-pts-info">Ready</div>
+        </div>
+      </div>
+
+      <div class="side-panel">
+        <div class="panel-box">
+          <div class="panel-title">Physical Pool Motion Segment</div>
+          <div class="seg-tabs" id="seg-tabs">
+            <button class="seg-btn active" data-seg="mseg1">Seg 1</button>
+            <button class="seg-btn" data-seg="mseg2">Seg 2</button>
+            <button class="seg-btn" data-seg="mseg3">Seg 3</button>
+            <button class="seg-btn" data-seg="mseg4">Seg 4</button>
+            <button class="seg-btn" data-seg="mseg5">Seg 5</button>
+            <button class="seg-btn" data-seg="mseg6">Seg 6</button>
+            <button class="seg-btn" data-seg="mseg7">Seg 7</button>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-title">Synchronized Trajectory &amp; Camera Viewpoint</div>
+          <div class="timeline-controls">
+            <button class="play-btn" id="btn-play" title="Play / Pause">&#9654;</button>
+            <input type="range" id="timeline-slider" class="timeline-slider" min="0" max="41" value="0" />
+            <select id="play-speed" style="border:1px solid var(--border); border-radius:6px; padding:4px 6px; font-size:0.78rem;">
+              <option value="0.5">0.5x</option>
+              <option value="1" selected>1x</option>
+              <option value="2">2x</option>
+            </select>
+          </div>
+          <div class="frame-canvas-wrap">
+            <canvas id="frame-canvas" width="336" height="186"></canvas>
+          </div>
+          <div class="telemetry-grid">
+            <div class="telemetry-item" id="tel-time">t = 0.00 s</div>
+            <div class="telemetry-item" id="tel-pos">xyz = (0.00, 0.00, 0.00)</div>
+            <div class="telemetry-item" id="tel-sonar" style="grid-column: span 2;">Sonar L/C/R: -- / -- / -- m</div>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-title">Point Cloud &amp; Trajectory Layers</div>
+          <div class="method-list" id="method-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results" class="alt-bg">
+  <div class="container">
+    <h2 class="sec-title">Quantitative Results &amp; Runtime</h2>
+    <p class="sec-lead">RIFT achieves metric-scale reconstruction with highest F1 and lowest Chamfer accuracy across both synthetic underwater benchmarks and real physical pool trials.</p>
+
+    <div class="card" style="margin-bottom: 22px;">
+      <h3 style="margin-top:0;">Physical Pool Zero-Shot Benchmark (7 Motion Segments, 180s Sequence)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>|s &minus; 1| (%) &darr;</th>
+              <th>Sim(3) P (%) &uarr;</th>
+              <th>Sim(3) R (%) &uarr;</th>
+              <th>Sim(3) F1 (%) &uarr;</th>
+              <th>Sim(3) Acc (cm) &darr;</th>
+              <th>Metric M-P (%) &uarr;</th>
+              <th>Metric M-F1 (%) &uarr;</th>
+              <th>Metric M-Acc (cm) &darr;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>DA3</td><td>44.45</td><td>73.24</td><td>27.19</td><td>37.41</td><td>4.03</td><td>4.49</td><td>5.39</td><td>38.30</td></tr>
+            <tr><td>VGGT</td><td>58.77</td><td>40.76</td><td>11.98</td><td>16.92</td><td>8.03</td><td>3.27</td><td>3.81</td><td>43.25</td></tr>
+            <tr><td>VGGT-&Omega;</td><td>52.71</td><td>73.28</td><td>31.49</td><td>41.61</td><td>4.50</td><td>8.42</td><td>9.52</td><td>39.96</td></tr>
+            <tr><td>MapAnything</td><td>48.94</td><td>38.67</td><td>24.33</td><td>28.80</td><td>7.36</td><td>12.71</td><td>12.97</td><td>34.81</td></tr>
+            <tr><td>Wat3R</td><td>59.78</td><td>55.87</td><td>20.53</td><td>27.70</td><td>6.27</td><td>2.64</td><td>3.24</td><td>40.32</td></tr>
+            <tr><td>CUT3R</td><td>55.85</td><td>54.08</td><td>17.85</td><td>24.51</td><td>6.98</td><td>5.12</td><td>5.47</td><td>34.12</td></tr>
+            <tr class="ours-row">
+              <td>RIFT (ours)</td>
+              <td class="best">1.36</td>
+              <td class="best">87.77</td>
+              <td class="best">38.17</td>
+              <td class="best">52.57</td>
+              <td class="best">2.79</td>
+              <td class="best">89.39</td>
+              <td class="best">51.67</td>
+              <td class="best">2.58</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Per-Stage Latency &amp; Peak VRAM (NVIDIA H20, 8-Frame 504&times;280 Window)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pipeline Stage</th>
+              <th>Median Latency (ms)</th>
+              <th>Mean Latency (ms)</th>
+              <th>Peak VRAM (MB)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>DA3 Feed-Forward Backbone</td><td>207.0</td><td>208.1</td><td>3,591</td></tr>
+            <tr><td>Measurability Gate (MG)</td><td>15.7</td><td>15.8</td><td>3,066</td></tr>
+            <tr><td>Pose-Anchored Alignment (PA+)</td><td>6,091.8</td><td>6,204.2</td><td>&mdash;</td></tr>
+            <tr><td>Acoustic-Visual Scale Prior (ASC)</td><td>835.2</td><td>857.5</td><td>&mdash;</td></tr>
+            <tr><td>Point Cloud Mapping</td><td>13.3</td><td>13.4</td><td>3,591</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 style="margin: 34px 0 6px;">Key Experimental Figures</h3>
+    <p style="color:var(--muted); margin:0 0 12px; font-size:0.92rem;">Click any figure to inspect in full resolution.</p>
+    <div class="fig-grid">
+      <div class="fig-card" onclick="openLightbox('assets/figs/fig_pointcloud_comparison.png')">
+        <img src="assets/figs/fig_pointcloud_comparison.png" alt="Simulation 3D Comparison" />
+        <div class="fig-cap"><strong>Simulation 3D Reconstruction</strong>Comparison against DA3, VGGT, VGGT-&Omega;, MapAnything, Wat3R, and CUT3R.</div>
+      </div>
+      <div class="fig-card" onclick="openLightbox('assets/figs/fig_mg_example.png')">
+        <img src="assets/figs/fig_mg_example.png" alt="Measurability Gate" />
+        <div class="fig-cap"><strong>Measurability Gate (MG)</strong>Filters water-column backscatter and edge floaters before point-cloud fusion.</div>
+      </div>
+      <div class="fig-card" onclick="openLightbox('assets/figs/fig_vsp_lockbox.png')">
+        <img src="assets/figs/fig_vsp_lockbox.png" alt="Acoustic-Visual Scale Prior" />
+        <div class="fig-cap"><strong>Acoustic-Visual Scale Prior</strong>Scale consistency across underwater turbidity and visibility regimes.</div>
+      </div>
+      <div class="fig-card" onclick="openLightbox('assets/figs/fig_real_gtview.png')">
+        <img src="assets/figs/fig_real_gtview.png" alt="Physical Pool GT Verification" />
+        <div class="fig-cap"><strong>Physical Pool Camera-Registered Verification</strong>Real frames vs. aligned ground-truth scan and RIFT reconstruction.</div>
+      </div>
+      <div class="fig-card" onclick="openLightbox('assets/figs/fig_real_pointclouds.png')">
+        <img src="assets/figs/fig_real_pointclouds.png" alt="Physical Pool Point Clouds" />
+        <div class="fig-cap"><strong>Physical Pool 3D Reconstruction</strong>Zero-shot metric reconstruction vs. baseline feed-forward models.</div>
+      </div>
+      <div class="fig-card" onclick="openLightbox('assets/figs/fig_real_mg_vis.png')">
+        <img src="assets/figs/fig_real_mg_vis.png" alt="Real MG Visualization" />
+        <div class="fig-cap"><strong>Real-World Measurability Masks</strong>Water-column suppression on real underwater pool frames.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="citation">
+  <div class="container">
+    <h2 class="sec-title">Citation</h2>
+    <p class="sec-lead">If you find RIFT useful in your research, please cite:</p>
+    <div style="position:relative;">
+      <button class="btn" id="btn-copy-bib" style="position:absolute; top:12px; right:12px; padding:6px 12px; font-size:0.8rem;">Copy</button>
+      <pre class="bibtex" id="bib-text">@article{rift2026,
+  title   = {RIFT: Metric Underwater 3D Reconstruction via Dual-Threshold Measurability Gating and Acoustic-Visual Scale Prior},
+  author  = {RIFT Authors},
+  journal = {IEEE Transactions on Instrumentation and Measurement (Under Review)},
+  year    = {2026},
+  url     = {https://github.com/EthanZ-SJTU/RIFT}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    RIFT Project Page &middot; <a href="https://github.com/EthanZ-SJTU/RIFT" target="_blank" rel="noopener">github.com/EthanZ-SJTU/RIFT</a>
+  </div>
+</footer>
+
+<div id="lightbox" onclick="this.style.display='none'">
+  <img id="lightbox-img" src="" alt="Preview" />
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+function openLightbox(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').style.display = 'flex';
+}
+
+document.getElementById('btn-copy-bib').addEventListener('click', () => {
+  const txt = document.getElementById('bib-text').innerText;
+  navigator.clipboard.writeText(txt).then(() => {
+    const b = document.getElementById('btn-copy-bib');
+    b.innerText = 'Copied!';
+    setTimeout(() => b.innerText = 'Copy', 1500);
+  });
+});
+
+// ---- Interactive 3D Explorer ----
+const METHOD_META = [
+  { key: 'gt',          label: 'Physical Scan GT', color: '#94a3b8', defaultOn: true },
+  { key: 'RIFT_ours',   label: 'RIFT (ours)',      color: '#00d2ff', defaultOn: true },
+  { key: 'DA3',         label: 'DA3',              color: '#f97316', defaultOn: false },
+  { key: 'VGGT',        label: 'VGGT',             color: '#a855f7', defaultOn: false },
+  { key: 'VGGT_Omega',  label: 'VGGT-Ω',           color: '#ec4899', defaultOn: false },
+  { key: 'MapAnything', label: 'MapAnything',      color: '#22c55e', defaultOn: false },
+  { key: 'Wat3R_Ren',   label: 'Wat3R',            color: '#eab308', defaultOn: false },
+  { key: 'CUT3R',       label: 'CUT3R',            color: '#ef4444', defaultOn: false },
+];
+
+const BEAM_COLORS = [0xef4444, 0x22c55e, 0x3b82f6];
+const BEAM_CSS = ['#ef4444', '#22c55e', '#3b82f6'];
+
+const state = {
+  seg: 'mseg1',
+  viewerData: null,
+  framesData: null,
+  rigData: null,
+  frameIdx: 0,
+  playing: false,
+  speed: 1,
+  lastTick: 0,
+  showFrustum: true,
+  followCam: false,
+  ptSize: 2.5,
+  visible: {},
+  cloudObjects: {},
+  pathObjects: {},
+  sceneCenter: new THREE.Vector3(0, 0, 0),
+  sceneRadius: 3.0,
+};
+METHOD_META.forEach(m => state.visible[m.key] = m.defaultOn);
+
+const container = document.getElementById('three-canvas');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b1120);
+
+const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.05, 200);
+camera.up.set(0, 0, 1);
+camera.position.set(4, -4, 3);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(container.clientWidth, container.clientHeight);
+container.appendChild(renderer.domElement);
+
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+
+const grid = new THREE.GridHelper(12, 24, 0x334155, 0x1e293b);
+grid.rotation.x = Math.PI / 2;
+scene.add(grid);
+
+const cloudGroup = new THREE.Group();
+scene.add(cloudGroup);
+
+const rigGroup = new THREE.Group();
+scene.add(rigGroup);
+
+function buildFrustumMesh() {
+  const g = new THREE.Group();
+  const w = 0.22, h = 0.12, d = 0.30;
+  const pts = [
+    new THREE.Vector3(0, 0, 0),
+    new THREE.Vector3(-w, -h, d),
+    new THREE.Vector3( w, -h, d),
+    new THREE.Vector3( w,  h, d),
+    new THREE.Vector3(-w,  h, d),
+  ];
+  const edges = [[0,1],[0,2],[0,3],[0,4],[1,2],[2,3],[3,4],[4,1]];
+  const verts = [];
+  edges.forEach(([a,b]) => {
+    verts.push(pts[a].x, pts[a].y, pts[a].z, pts[b].x, pts[b].y, pts[b].z);
+  });
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+  const mat = new THREE.LineBasicMaterial({ color: 0x38bdf8, linewidth: 2 });
+  g.add(new THREE.LineSegments(geo, mat));
+
+  const sph = new THREE.Mesh(
+    new THREE.SphereGeometry(0.045, 12, 12),
+    new THREE.MeshBasicMaterial({ color: 0xfacc15 })
+  );
+  g.add(sph);
+  return g;
+}
+rigGroup.add(buildFrustumMesh());
+
+const beamCones = BEAM_COLORS.map((col) => {
+  const geom = new THREE.ConeGeometry(1, 1, 20, 1, true);
+  geom.translate(0, -0.5, 0);
+  geom.rotateX(-Math.PI / 2);
+  const mat = new THREE.MeshBasicMaterial({
+    color: col,
+    transparent: true,
+    opacity: 0.26,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+  const mesh = new THREE.Mesh(geom, mat);
+  rigGroup.add(mesh);
+  return mesh;
+});
+
+function b64ToFloat32(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Float32Array(bytes.buffer);
+}
+function b64ToUint8(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+function renderMethodToggles() {
+  const list = document.getElementById('method-list');
+  list.innerHTML = '';
+  METHOD_META.forEach(m => {
+    const label = document.createElement('label');
+    label.className = 'method-item';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = !!state.visible[m.key];
+    cb.addEventListener('change', () => {
+      state.visible[m.key] = cb.checked;
+      if (state.cloudObjects[m.key]) state.cloudObjects[m.key].visible = cb.checked;
+      if (state.pathObjects[m.key]) state.pathObjects[m.key].visible = cb.checked;
+    });
+    const sw = document.createElement('span');
+    sw.className = 'swatch';
+    sw.style.background = m.color;
+    const txt = document.createElement('span');
+    txt.innerText = m.label;
+    label.append(cb, sw, txt);
+    list.appendChild(label);
+  });
+}
+
+function setCameraPreset(mode) {
+  state.followCam = (mode === 'follow');
+  document.querySelectorAll('[data-cam]').forEach(b => b.classList.toggle('active', b.dataset.cam === mode));
+  const c = state.sceneCenter;
+  const r = Math.max(2.0, state.sceneRadius);
+  if (mode === 'oblique') {
+    camera.position.set(c.x + r * 1.25, c.y - r * 1.25, c.z + r * 0.95);
+    controls.target.copy(c);
+  } else if (mode === 'top') {
+    camera.position.set(c.x, c.y - 0.01, c.z + r * 2.1);
+    controls.target.copy(c);
+  } else if (mode === 'side') {
+    camera.position.set(c.x + r * 2.0, c.y, c.z + r * 0.2);
+    controls.target.copy(c);
+  } else if (mode === 'follow') {
+    updateTimelineFrame(state.frameIdx);
+  }
+  controls.update();
+}
+
+async function loadSegment(seg) {
+  state.seg = seg;
+  state.playing = false;
+  document.getElementById('btn-play').innerHTML = '&#9654;';
+  document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.seg === seg));
+  const badge = document.getElementById('loading-badge');
+  badge.style.display = 'block';
+
+  try {
+    const reqs = [
+      fetch(`viewer_data/viewer_${seg}.json`).then(r => r.json()),
+      fetch(`viewer_data/frames_${seg}.json`).then(r => r.json()),
+    ];
+    if (!state.rigData) reqs.push(fetch('viewer_data/rig.json').then(r => r.json()));
+    const res = await Promise.all(reqs);
+    state.viewerData = res[0];
+    state.framesData = res[1];
+    if (res[2]) state.rigData = res[2];
+
+    while (cloudGroup.children.length > 0) {
+      const ch = cloudGroup.children.pop();
+      if (ch.geometry) ch.geometry.dispose();
+      if (ch.material) ch.material.dispose();
+    }
+    state.cloudObjects = {};
+    state.pathObjects = {};
+
+    const bbox = new THREE.Box3();
+    let totalPts = 0;
+
+    METHOD_META.forEach(m => {
+      const d = state.viewerData[m.key];
+      if (!d || !d.b64) return;
+      const pos = b64ToFloat32(d.b64);
+      const colRaw = b64ToUint8(d.b64c);
+      const col = new Float32Array(colRaw.length);
+      for (let i = 0; i < colRaw.length; i++) col[i] = colRaw[i] / 255.0;
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      const mat = new THREE.PointsMaterial({ size: state.ptSize * 0.014, vertexColors: true });
+      const pts = new THREE.Points(geo, mat);
+      pts.visible = !!state.visible[m.key];
+      cloudGroup.add(pts);
+      state.cloudObjects[m.key] = pts;
+      totalPts += d.n;
+
+      if (m.key === 'RIFT_ours' || m.key === 'gt') {
+        geo.computeBoundingBox();
+        bbox.union(geo.boundingBox);
+      }
+
+      if (d.b64p && d.nc > 1) {
+        const pArr = b64ToFloat32(d.b64p);
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pArr, 3));
+        const pMat = new THREE.LineBasicMaterial({ color: m.color });
+        const line = new THREE.Line(pGeo, pMat);
+        line.visible = !!state.visible[m.key];
+        cloudGroup.add(line);
+        state.pathObjects[m.key] = line;
+      }
+    });
+
+    if (!bbox.isEmpty()) {
+      bbox.getCenter(state.sceneCenter);
+      const sz = new THREE.Vector3();
+      bbox.getSize(sz);
+      state.sceneRadius = Math.max(1.5, sz.length() * 0.5);
+      grid.position.set(state.sceneCenter.x, state.sceneCenter.y, bbox.min.z - 0.05);
+    }
+
+    const slider = document.getElementById('timeline-slider');
+    slider.max = Math.max(0, state.framesData.t.length - 1);
+    slider.value = 0;
+    state.frameIdx = 0;
+
+    document.getElementById('hud-pts-info').innerText =
+      `${seg.toUpperCase()} · ${state.framesData.total_frames} frames · ${(totalPts/1000).toFixed(0)}k pts`;
+
+    setCameraPreset('oblique');
+    updateTimelineFrame(0);
+  } finally {
+    badge.style.display = 'none';
+  }
+}
+
+const frameCanvas = document.getElementById('frame-canvas');
+const fCtx = frameCanvas.getContext('2d');
+const imgObj = new Image();
+
+function updateTimelineFrame(idx) {
+  if (!state.framesData || !state.rigData) return;
+  const fd = state.framesData;
+  idx = Math.max(0, Math.min(fd.t.length - 1, idx));
+  state.frameIdx = idx;
+
+  const M = fd.poses_w[idx];
+  const mat4 = new THREE.Matrix4().set(
+    M[0][0], M[0][1], M[0][2], M[0][3],
+    M[1][0], M[1][1], M[1][2], M[1][3],
+    M[2][0], M[2][1], M[2][2], M[2][3],
+    M[3][0], M[3][1], M[3][2], M[3][3]
+  );
+  rigGroup.matrixAutoUpdate = false;
+  rigGroup.matrix.copy(mat4);
+  rigGroup.visible = state.showFrustum;
+
+  const sonar = fd.sonar[idx] || [null, null, null];
+  const tanHalf = Math.tan((state.rigData.half_angle_deg || 6.0) * Math.PI / 180.0);
+
+  beamCones.forEach((cone, bi) => {
+    const d = sonar[bi];
+    if (d == null || d <= 0.05) {
+      cone.visible = false;
+      return;
+    }
+    cone.visible = true;
+    const c = state.rigData.sensors[bi].center_m;
+    cone.position.set(c[0], c[1], c[2]);
+    const r = d * tanHalf;
+    cone.scale.set(r, r, d);
+  });
+
+  if (state.followCam) {
+    const camPos = new THREE.Vector3(0, -0.35, -0.9).applyMatrix4(mat4);
+    const camTgt = new THREE.Vector3(0, 0, 1.8).applyMatrix4(mat4);
+    camera.position.copy(camPos);
+    controls.target.copy(camTgt);
+    controls.update();
+  }
+
+  document.getElementById('tel-time').innerText = `t = ${fd.t[idx].toFixed(2)} s`;
+  document.getElementById('tel-pos').innerText = `xyz = (${M[0][3].toFixed(2)}, ${M[1][3].toFixed(2)}, ${M[2][3].toFixed(2)})`;
+  const sTxt = sonar.map(v => v == null ? '--' : v.toFixed(2) + 'm').join(' / ');
+  document.getElementById('tel-sonar').innerText = `Sonar L/C/R: ${sTxt}`;
+
+  const K = fd.K[idx];
+  const fx = K[0][0], fy = K[1][1], cx = K[0][2], cy = K[1][2];
+  imgObj.onload = () => {
+    fCtx.clearRect(0, 0, frameCanvas.width, frameCanvas.height);
+    fCtx.drawImage(imgObj, 0, 0, frameCanvas.width, frameCanvas.height);
+    for (let bi = 0; bi < 3; bi++) {
+      const d = sonar[bi];
+      if (d == null || d <= 0.1) continue;
+      const sc = state.rigData.sensors[bi].center_m;
+      const u = fx * (sc[0] / d) + cx;
+      const v = fy * (sc[1] / d) + cy;
+      const rx = fx * tanHalf;
+      const ry = fy * tanHalf;
+      fCtx.save();
+      fCtx.strokeStyle = BEAM_CSS[bi];
+      fCtx.fillStyle = BEAM_CSS[bi] + '33';
+      fCtx.lineWidth = 2;
+      fCtx.beginPath();
+      fCtx.ellipse(u, v, Math.max(4, rx), Math.max(4, ry), 0, 0, Math.PI * 2);
+      fCtx.fill();
+      fCtx.stroke();
+      fCtx.fillStyle = '#ffffff';
+      fCtx.font = 'bold 11px JetBrains Mono, monospace';
+      fCtx.fillText(`${d.toFixed(2)}m`, u - 16, v + 4);
+      fCtx.restore();
+    }
+  };
+  imgObj.src = 'data:image/jpeg;base64,' + fd.jpg[idx];
+}
+
+document.getElementById('seg-tabs').addEventListener('click', (e) => {
+  if (e.target.dataset.seg) loadSegment(e.target.dataset.seg);
+});
+document.querySelectorAll('[data-cam]').forEach(b => {
+  b.addEventListener('click', () => setCameraPreset(b.dataset.cam));
+});
+document.getElementById('btn-reset-cam').addEventListener('click', () => setCameraPreset('oblique'));
+document.getElementById('btn-toggle-frustum').addEventListener('click', (e) => {
+  state.showFrustum = !state.showFrustum;
+  rigGroup.visible = state.showFrustum;
+  e.target.innerText = `Frustum & Beams: ${state.showFrustum ? 'ON' : 'OFF'}`;
+});
+document.getElementById('pt-size').addEventListener('input', (e) => {
+  state.ptSize = parseFloat(e.target.value);
+  document.getElementById('pt-size-val').innerText = state.ptSize.toFixed(1);
+  Object.values(state.cloudObjects).forEach(pts => {
+    pts.material.size = state.ptSize * 0.014;
+  });
+});
+document.getElementById('timeline-slider').addEventListener('input', (e) => {
+  state.playing = false;
+  document.getElementById('btn-play').innerHTML = '&#9654;';
+  updateTimelineFrame(parseInt(e.target.value, 10));
+});
+document.getElementById('btn-play').addEventListener('click', () => {
+  state.playing = !state.playing;
+  document.getElementById('btn-play').innerHTML = state.playing ? '&#10074;&#10074;' : '&#9654;';
+  state.lastTick = performance.now();
+});
+document.getElementById('play-speed').addEventListener('change', (e) => {
+  state.speed = parseFloat(e.target.value);
+});
+
+window.addEventListener('resize', () => {
+  camera.aspect = container.clientWidth / container.clientHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(container.clientWidth, container.clientHeight);
+});
+
+function animate(now) {
+  requestAnimationFrame(animate);
+  if (state.playing && state.framesData) {
+    const interval = 120 / state.speed;
+    if (now - state.lastTick >= interval) {
+      state.lastTick = now;
+      const next = (state.frameIdx + 1) % state.framesData.t.length;
+      document.getElementById('timeline-slider').value = next;
+      updateTimelineFrame(next);
+    }
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+renderMethodToggles();
+loadSegment('mseg1');
+animate(0);
+</script>
+</body>
+</html>
