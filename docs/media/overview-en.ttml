@@ -26,6 +26,5 @@
 <p begin="00:02:03.400" end="00:02:06.550">Gold lines show each estimated camera path.</p>
 <p begin="00:02:09.300" end="00:02:15.000">Across the seven segments, the visual estimate had a mean scale discrepancy of 8.45%.</p>
 <p begin="00:02:16.450" end="00:02:18.950">That fell to 1.36%.</p>
-<p begin="00:02:21.050" end="00:02:24.600">Testing with synchronized sonar recordings is the next step.</p>
-<p begin="00:02:25.150" end="00:02:29.600">Explore the reconstructed scenes and compare the methods on the project page.</p>
+<p begin="00:02:20.150" end="00:02:24.600">Explore the reconstructed scenes and compare the methods on the project page.</p>
 </div></body></tt>
