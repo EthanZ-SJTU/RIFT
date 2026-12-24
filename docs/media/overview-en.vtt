@@ -36,8 +36,11 @@ Even a missing echo helps narrow the choice.
 00:01:01.400 --> 00:01:06.150 line:89%
 Here, the robot moves through a simulated pool. Watch the two views on the right.
 
-00:01:06.600 --> 00:01:12.250 line:89%
-The upper image is the cloudy input. The lower one shows the same view in clear water.
+00:01:06.400 --> 00:01:08.500 line:89%
+The upper view shows the simulated input.
+
+00:01:08.600 --> 00:01:12.450 line:89%
+The lower view provides a clear-water reference from the same camera pose.
 
 00:01:12.650 --> 00:01:18.650 line:89%
 As new surfaces come into view, the map grows along the estimated camera path, shown in gold.

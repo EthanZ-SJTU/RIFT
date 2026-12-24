@@ -20,9 +20,9 @@
 <div class="deck"><p>Watch RIFT map a simulated pool and reconstruct a real pool from onboard video.</p><a href="#explorer">Explore the point cloud <span aria-hidden="true">↓</span></a></div>
 <figure class="player">
 <div class="film-body"><div class="screen">
-<video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="media/overview.jpg?v=6" aria-label="RIFT research overview" aria-describedby="film-note" src="media/rift-overview.mp4?v=6">
-<track kind="captions" src="media/overview-en.vtt?v=6" srclang="en" label="English">
-<track kind="subtitles" src="media/overview-zh.vtt?v=6" srclang="zh-Hans" label="简体中文">
+<video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="media/overview.jpg?v=6" aria-label="RIFT research overview" aria-describedby="film-note" src="media/rift-overview.mp4?v=7">
+<track kind="captions" src="media/overview-en.vtt?v=7" srclang="en" label="English">
+<track kind="subtitles" src="media/overview-zh.vtt?v=7" srclang="zh-Hans" label="简体中文">
 Your browser does not support embedded video.
 </video>
 <button class="watch" type="button" aria-label="Play the RIFT overview"><svg viewBox="0 0 26 28" width="23" height="25" fill="currentColor" aria-hidden="true"><path d="M4 2.8Q4 .8 6 2L24 13Q25.5 14 24 15L6 26Q4 27 4 25Z"/></svg></button>
@@ -43,7 +43,7 @@ Your browser does not support embedded video.
 <figcaption id="film-note">
 <a id="short-link" href="media/rift-pool.mp4?v=6"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M4 2 18 10 4 18Z"/></svg>Watch the pool replay <span>18 s</span></a>
 <label class="cc-select">Subtitles <select id="language" aria-label="Subtitles"><option value="-1">Off</option><option value="0">English</option><option value="1">简体中文</option></select></label>
-<a class="download" href="media/rift-overview.mp4?v=6" download="RIFT-Overview.mp4">Download overview <span>MP4 ↓</span></a>
+<a class="download" href="media/rift-overview.mp4?v=7" download="RIFT-Overview.mp4">Download overview <span>MP4 ↓</span></a>
 </figcaption>
 </figure>
 <dialog id="pool-dialog" aria-labelledby="short-title">
@@ -83,7 +83,7 @@ Your browser does not support embedded video.
 <section id="method" class="rift-paper" aria-labelledby="rp-method-title">
 <div class="rp-inner">
 <h2 id="rp-method-title">Method</h2>
-<p class="rp-intro">RIFT takes its name from the gap between model predictions and sensor measurements. A learned gate selects visible surfaces, parallax constrains camera motion, and three acoustic ranges establish metric scale.</p>
+<p class="rp-intro">RIFT takes its name from the gap between model predictions and sensor measurements. A single pass through Depth Anything 3 provides relative depth and camera rotations for eight frames. RIFT uses matched image points to estimate translation and three acoustic beams to recover metric scale. A learned gate selects which surfaces enter the map.</p>
 <figure class="rp-figure rp-lead">
 <a class="rp-enlarge" href="figures/fig01.png" data-figure="1" aria-label="Enlarge Figure 1. RIFT architecture">
 <img width="1440" height="598" loading="lazy" decoding="async" src="figures/fig01_sm.webp" alt="A frozen visual backbone feeds the measurability gate, parallax anchoring and acoustic set calibration. The outputs form a metric 3-D map.">
@@ -181,7 +181,7 @@ Your browser does not support embedded video.
 <div class="rp-inner">
 <h2 id="rp-results-title">Results</h2>
 <div class="rp-controls" data-tabs="tab"><div role="tablist" aria-label="Benchmark tables" class="rp-tabs">
-<button type="button" role="tab" id="rp-tab-t0" aria-controls="rp-tab-p0" aria-selected="true" tabindex="0">Turbid simulation</button>
+<button type="button" role="tab" id="rp-tab-t0" aria-controls="rp-tab-p0" aria-selected="true" tabindex="0">Simulation</button>
 <button type="button" role="tab" id="rp-tab-t1" aria-controls="rp-tab-p1" aria-selected="false" tabindex="-1">Held-out paths</button>
 <button type="button" role="tab" id="rp-tab-t2" aria-controls="rp-tab-p2" aria-selected="false" tabindex="-1">Ablation</button>
 <button type="button" role="tab" id="rp-tab-t3" aria-controls="rp-tab-p3" aria-selected="false" tabindex="-1">Scale estimation</button>
@@ -190,9 +190,9 @@ Your browser does not support embedded video.
 <button type="button" role="tab" id="rp-tab-t6" aria-controls="rp-tab-p6" aria-selected="false" tabindex="-1">Runtime</button>
 </div></div>
 <div class="rp-panel rp-table-panel" id="rp-tab-p0" aria-labelledby="rp-tab-t0" role="tabpanel">
-<p class="rp-finding">Across 54 simulated turbid-water windows, RIFT reached 57.20% F₁ and 0.43 cm absolute trajectory error.</p>
-<div class="rp-scroll" tabindex="0" role="region" aria-label="Turbid simulation"><table class="rift-data">
-<caption><span>Table I. Metric reconstruction on 54 simulated turbid-water development windows. AUC, P, R, and F₁ are percentages. ATE and CD are in centimeters.</span></caption>
+<p class="rp-finding">RIFT achieved 57.20% F₁ and 0.43 cm absolute trajectory error on 54 simulated windows. These windows span two particle densities. The 27 clear-water windows form a separate comparison set.</p>
+<div class="rp-scroll" tabindex="0" role="region" aria-label="Simulation"><table class="rift-data">
+<caption><span>Table I. Metric reconstruction on 54 development windows. AUC, P, R, and F₁ are percentages. ATE and CD are in centimeters.</span></caption>
 <colgroup span="1"></colgroup><colgroup span="2"></colgroup><colgroup span="1"></colgroup><colgroup span="4"></colgroup>
 <thead>
 <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="2">Camera motion</th><th scope="colgroup" colspan="1">Scale</th><th scope="colgroup" colspan="4">Map reconstruction</th></tr>
@@ -228,7 +228,7 @@ Your browser does not support embedded video.
 <p class="rp-rank"><strong>Best</strong> &nbsp; <u>Second best</u> &nbsp; · &nbsp; ↑ Higher is better &nbsp; ↓ Lower is better</p>
 </div>
 <div class="rp-panel rp-table-panel" id="rp-tab-p2" aria-labelledby="rp-tab-t2" role="tabpanel">
-<p class="rp-finding">The gate reduced the water-write rate from 25.6% to 1.8%. Combining all three components produced the highest metric F₁.</p>
+<p class="rp-finding">The gate reduced the water-write rate from 25.6% to 1.8%. Parallax anchoring raised pose AUC from 72.4% to 92.9%. Acoustic calibration alone raised metric F₁ from 4.2% to 51.6%, and all three together reached 57.2%.</p>
 <div class="rp-scroll" tabindex="0" role="region" aria-label="Ablation"><table class="rift-data">
 <caption><span>Table III. RIFT ablation with fixed DA3 predictions. Full RIFT uses MG, PA, and ASC. Water denotes the raw water-write rate. F₁<sup>ref</sup> uses reference scale. All scores except e<sub>α</sub> are percentages.</span></caption>
 <thead>
@@ -246,9 +246,9 @@ Your browser does not support embedded video.
 <p class="rp-rank"><strong>Best</strong> &nbsp; <u>Second best</u> &nbsp; · &nbsp; ↑ Higher is better &nbsp; ↓ Lower is better</p>
 </div>
 <div class="rp-panel rp-table-panel" id="rp-tab-p3" aria-labelledby="rp-tab-t3" role="tabpanel">
-<p class="rp-finding">With the visual inputs and ranges fixed, full acoustic set calibration reached 57.05% F₁ and a 12.19 cm Chamfer distance.</p>
+<p class="rp-finding">With the same depths, poses, masks and ranges, acoustic set calibration raised F₁ from 50.52% to 57.05% relative to the cone percentile. Chamfer distance fell to 12.19 cm.</p>
 <div class="rp-scroll" tabindex="0" role="region" aria-label="Scale estimation"><table class="rift-data">
-<caption><span>Table IV. Scale estimation with identical three-beam ranges, DA3 depth, MG, and PA+ on 54 simulated turbid-water windows. CD is in centimeters.</span></caption>
+<caption><span>Table IV. Scale estimation with identical three-beam ranges, DA3 depth, MG, and PA+ on 54 development windows. CD is in centimeters.</span></caption>
 <thead>
 <tr><th scope="col">Estimator</th><th scope="col">e<sub>α</sub> ↓</th><th scope="col">P ↑</th><th scope="col">R ↑</th><th scope="col">F₁ ↑</th><th scope="col">CD ↓</th></tr></thead>
 <tbody>

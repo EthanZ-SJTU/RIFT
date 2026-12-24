@@ -11,30 +11,28 @@
 
 ## Overview
 
-RIFT takes its name from the gap between model predictions and sensor measurements. It combines monocular video and sparse acoustic ranges to reconstruct underwater scenes at metric scale. Three challenges arise when using a feed-forward geometry model underwater.
+RIFT takes its name from the gap between model predictions and sensor measurements. A depth map can capture a support’s shape while placing it at the wrong distance. Across views, translation errors can also displace its edges. RIFT combines feed-forward geometry with image correspondences and sparse acoustic ranges to reconstruct underwater scenes at metric scale.
 
-1. **Surface visibility.** Assigning finite depths to open water can introduce false surfaces.
-2. **Camera motion.** Translation errors can misalign surfaces across views.
-3. **Metric scale.** Monocular predictions lack an absolute scale, and a single acoustic beam can cover surfaces at different depths.
+The frozen Depth Anything 3 model runs once per eight-frame window. RIFT retains its relative depths and camera rotations.
 
-RIFT keeps the visual backbone frozen and uses three complementary estimators.
-
-- **Measurability Gate (MG):** A lightweight 1.3M-parameter head reusing frozen DA3 intermediate tokens (Layers 15 & 23) to reject open water (`15.7 ms` median / `12.7 ms` gate benchmark, `4.3x` faster than standalone DINOv2-L).
-- **Parallax Anchoring (PA+):** Training-free SIFT + bidirectional sub-pixel KLT + token-verified epipolar translation & `SE(3)` overlap fusion at fixed rotations.
-- **Acoustic Set Calibration (ASC) + Bayes-VSP:** Set-valued 1st-percentile cone constraints from three single-beam sonars (`12°` cones) with depth-ramp intervals, silent-cone tie-breaking, and a closed-form self-calibrated visual scale prior for 0/1-beam dropout.
+- **Measurability gate (MG)** uses intermediate features and image detail to decide which predicted surfaces enter the map.
+- **Parallax anchoring (PA)** estimates translation directions from matched image points at fixed rotations. Triangulation relates the baselines to the predicted depths. The PA+ variant adds optical flow, feature checks and robust fitting.
+- **Acoustic set calibration (ASC)** recovers the window’s metric scale. At each candidate scale, it recomputes which points fall inside each beam, accounts for depth discontinuities and uses missing echoes to distinguish plausible scales.
 
 ## Selected results
 
 | Evaluation | Metric | Comparison | RIFT (ours) |
 | --- | --- | --- | --- |
-| 54 turbid simulation windows | F₁ at 5 cm ↑ | 9.95% (VGGT-Ω) | **57.20%** |
+| 54 simulated development windows | F₁ at 5 cm ↑ | 9.95% (VGGT-Ω) | **57.20%** |
 | 393 paired windows out of 434 attempts on six held-out trajectories | F₁ at 5 cm ↑ | 4.61% (DA3) | **39.92%** |
 | Same paired windows | ATE ↓ | **1.31 cm** (DA3) | 1.61 cm |
 | Pool video, seven segments and 128 windows | Mean scale discrepancy ↓ | 8.45% (visual prior) | **1.36%** (ASC) |
 
+The 54 development windows cover two simulated particle densities. The 27 clear-water windows serve as a separate comparison. With the same depth maps, camera poses, masks and ranges, replacing the cone-percentile estimator with ASC raised F₁ from 50.52% to 57.05%.
+
 ## Video and interactive replay
 
-The [overview video](https://ethanz-sjtu.github.io/RIFT/#video-abstract) covers the method, simulation, experimental setup, pool trial and results. Select a chapter to start there, or [download the 1080p MP4](https://ethanz-sjtu.github.io/RIFT/media/rift-overview.mp4?v=6).
+The [overview video](https://ethanz-sjtu.github.io/RIFT/#video-abstract) covers the method, simulation, experimental setup, pool trial and results. Select a chapter to start there, or [download the 1080p MP4](https://ethanz-sjtu.github.io/RIFT/media/rift-overview.mp4?v=7).
 
 At [1:56 in the overview](https://ethanz-sjtu.github.io/RIFT/?t=116#video-abstract), the pool replay switches to six synchronized reconstructions. All panels use the same source frames, viewpoint, elevation colors and spatial scale. Each gold path is the estimate from the named method. The five baselines with the highest fixed-scale F-score in Table VI appear alongside RIFT. MapAnything remains available in the interactive view.
 

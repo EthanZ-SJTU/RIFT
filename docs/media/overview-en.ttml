@@ -12,7 +12,8 @@
 <p begin="00:00:52.700" end="00:00:57.400">RIFT tests different scales to find which points lie inside each beam.</p>
 <p begin="00:00:57.600" end="00:01:00.650">Even a missing echo helps narrow the choice.</p>
 <p begin="00:01:01.400" end="00:01:06.150">Here, the robot moves through a simulated pool. Watch the two views on the right.</p>
-<p begin="00:01:06.600" end="00:01:12.250">The upper image is the cloudy input. The lower one shows the same view in clear water.</p>
+<p begin="00:01:06.400" end="00:01:08.500">The upper view shows the simulated input.</p>
+<p begin="00:01:08.600" end="00:01:12.450">The lower view provides a clear-water reference from the same camera pose.</p>
 <p begin="00:01:12.650" end="00:01:18.650">As new surfaces come into view, the map grows along the estimated camera path, shown in gold.</p>
 <p begin="00:01:19.100" end="00:01:24.550">The white line gives the reference path for the same sequence of 168 frames.</p>
 <p begin="00:01:25.200" end="00:01:30.350">Across 54 simulated windows, both methods used the same images and ranges.</p>
