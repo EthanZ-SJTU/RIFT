@@ -7,7 +7,7 @@
 <meta property="og:title" content="RIFT | Underwater robot mapping"><meta property="og:image" content="https://ethanz-sjtu.github.io/RIFT/media/overview.jpg?v=6">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css?v=3"><link rel="stylesheet" href="results.css">
-<script defer src="explorer.js?v=6"></script><script defer src="results.js"></script>
+<script defer src="explorer.js?v=9"></script><script defer src="results.js"></script>
 </head>
 <body>
 <header id="top"><nav class="wide"><a class="wordmark" href="./" aria-label="RIFT home"><img src="mark.svg" width="37" height="33" alt="">RIFT</a>
@@ -20,7 +20,7 @@
 <div class="deck"><p>Watch RIFT map a simulated pool and reconstruct a real pool from onboard video.</p><a href="#explorer">Explore the point cloud <span aria-hidden="true">↓</span></a></div>
 <figure class="player">
 <div class="film-body"><div class="screen">
-<video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="media/overview.jpg?v=6" aria-label="RIFT research overview" aria-describedby="film-note" src="media/rift-overview.mp4?v=8">
+<video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="media/overview.jpg?v=6" aria-label="RIFT research overview" aria-describedby="film-note" src="media/rift-overview.mp4?v=9">
 <track kind="captions" src="media/overview-en.vtt?v=8" srclang="en" label="English">
 <track kind="subtitles" src="media/overview-zh.vtt?v=8" srclang="zh-Hans" label="简体中文">
 Your browser does not support embedded video.
@@ -43,7 +43,7 @@ Your browser does not support embedded video.
 <figcaption id="film-note">
 <a id="short-link" href="media/rift-pool.mp4?v=6"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M4 2 18 10 4 18Z"/></svg>Watch the pool replay <span>18 s</span></a>
 <label class="cc-select">Subtitles <select id="language" aria-label="Subtitles"><option value="-1">Off</option><option value="0">English</option><option value="1">简体中文</option></select></label>
-<a class="download" href="media/rift-overview.mp4?v=8" download="RIFT-Overview.mp4">Download overview <span>MP4 ↓</span></a>
+<a class="download" href="media/rift-overview.mp4?v=9" download="RIFT-Overview.mp4">Download overview <span>MP4 ↓</span></a>
 </figcaption>
 </figure>
 <dialog id="pool-dialog" aria-labelledby="short-title">
@@ -74,10 +74,11 @@ Your browser does not support embedded video.
 <div class="selopts"><label><input type="checkbox" id="grow" checked> Build over time</label><label><input type="checkbox" id="color"> Camera colors</label><label><input type="checkbox" id="camera" checked> Video</label></div>
 </div>
 </div>
-<div class="ex-note"><p><span id="methodnote"></span> <span id="join-note">Transitions between trajectory segments are smoothed for display only.</span></p><details><summary>How to read the replay</summary>
+<div class="ex-note"><p id="replay-status" role="status" hidden></p><details><summary>How to read the replay</summary>
 <p>Seven segments from the pool recording contribute 540 frames at 30 fps. The replay lasts 18 seconds. The source clock jumps between segments, which span 28.00 to 74.90 seconds of the original video. The wireframe shows the camera position and viewing direction.</p>
 <p>RIFT combines the jointly trained gate, PA+, acoustic set calibration, and multiview pruning. Matching features and depth in boundary views places each segment in a shared coordinate system while preserving its scale and internal motion.</p>
 <p>The six comparison methods use the same segment transforms for display. The <a href="compare.html?v=4">segment viewer</a> shows each reconstruction registered separately to the pool scan. Reported metrics use these separate evaluations. The animation replays offline reconstructions.</p>
+<p><span id="methodnote">Gold traces the RIFT camera path. White dots mark segment starts.</span> <span id="join-note">Transitions between trajectory segments are smoothed for display only.</span></p>
 </details></div>
 </div></section>
 <section id="method" class="rift-paper" aria-labelledby="rp-method-title">

@@ -32,7 +32,7 @@ The 54 development windows cover two simulated particle densities. The 27 clear-
 
 ## Video and interactive replay
 
-The [overview video](https://ethanz-sjtu.github.io/RIFT/#video-abstract) covers the method, simulation, experimental setup, pool trial and results. Select a chapter to start there, or [download the 1080p MP4](https://ethanz-sjtu.github.io/RIFT/media/rift-overview.mp4?v=8).
+The [overview video](https://ethanz-sjtu.github.io/RIFT/#video-abstract) covers the method, simulation, experimental setup, pool trial and results. Select a chapter to start there, or [download the 1080p MP4](https://ethanz-sjtu.github.io/RIFT/media/rift-overview.mp4?v=9).
 
 At [1:56 in the overview](https://ethanz-sjtu.github.io/RIFT/?t=116#video-abstract), the pool replay switches to six synchronized reconstructions. All panels use the same source frames, viewpoint, elevation colors and spatial scale. Each gold path is the estimate from the named method. The five baselines with the highest fixed-scale F-score in Table VI appear alongside RIFT. MapAnything remains available in the interactive view.
 

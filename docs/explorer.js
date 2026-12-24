@@ -230,7 +230,7 @@ vid.addEventListener('loadedmetadata',()=>{
  $('#play').disabled=!sourceFrames.length||!loaded;
  if(vid.paused)seek(frame)
 });
-vid.addEventListener('error',()=>{$('#cam').hidden=true;$('#methodnote').textContent='Onboard video unavailable. The map can still be scrubbed.'});
+vid.addEventListener('error',()=>{$('#cam').hidden=true;const status=$('#replay-status');status.textContent='Onboard video unavailable. The map can still be scrubbed.';status.hidden=false});
 range.oninput=()=>{vid.pause();seek(+range.value)};
 $('#speed').onchange=e=>vid.playbackRate=+e.target.value;
 $('#play').onclick=toggle;
