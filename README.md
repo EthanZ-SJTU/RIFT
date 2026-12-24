@@ -38,7 +38,7 @@ At [1:56 in the overview](https://ethanz-sjtu.github.io/RIFT/?t=116#video-abstra
 
 The [interactive replay](https://ethanz-sjtu.github.io/RIFT/#explorer) pairs the 3-D map with 540 onboard camera frames from seven pool segments. The clips play at 30 fps for 18 seconds. Drag the timeline or select S1–S7 to explore the camera path. White dots mark segment starts, and the source clock follows the original recording. These are offline reconstructions played at the original video speed.
 
-The displayed RIFT variant uses the jointly trained gate, PA+, acoustic set calibration and multiview pruning. The three ranges come from the registered pool model. Image matches and depth in boundary views give rigid transforms that place all segments in a shared view. The same transforms apply to the six comparison methods. Quantitative evaluation uses the [individually registered segments](https://ethanz-sjtu.github.io/RIFT/compare.html).
+The displayed RIFT variant uses the jointly trained gate, PA+, acoustic set calibration and multiview pruning. Image matches and depth in boundary views give rigid transforms that place all segments in a shared view. The same transforms apply to the six comparison methods. Quantitative evaluation uses the [individually registered segments](https://ethanz-sjtu.github.io/RIFT/compare.html).
 
 ## Repository Structure
 
