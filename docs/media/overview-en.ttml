@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <tt xmlns="http://www.w3.org/ns/ttml" xml:lang="en"><body><div>
-<p begin="00:00:00.500" end="00:00:04.600">What can a robot map when it can barely see underwater?</p>
-<p begin="00:00:05.000" end="00:00:09.250">RIFT combines a single camera with three acoustic beams.</p>
-<p begin="00:00:09.750" end="00:00:15.200">In cloudy water, a depth model can mistake open water for a solid surface.</p>
-<p begin="00:00:15.600" end="00:00:18.600">And even a possible shape can be wrong in size.</p>
+<p begin="00:00:00.350" end="00:00:04.600">How can an underwater robot tell which depth estimates to trust?</p>
+<p begin="00:00:05.000" end="00:00:10.200">A depth model can assign distances to open water, creating surfaces that do not exist.</p>
+<p begin="00:00:10.550" end="00:00:14.350">Even a map with the right shape can have the wrong scale.</p>
+<p begin="00:00:14.750" end="00:00:20.500">RIFT combines monocular vision with sparse acoustic ranges to recover metric 3-D maps.</p>
 <p begin="00:00:21.250" end="00:00:26.500">RIFT starts with a frozen visual model that predicts relative depth from a sequence of images.</p>
 <p begin="00:00:26.950" end="00:00:32.500">Three steps decide what to keep, how the camera moved, and how large the scene is.</p>
 <p begin="00:00:33.250" end="00:00:39.700">First, a learned gate identifies rays that reach a visible surface. Open water is left out of the map.</p>

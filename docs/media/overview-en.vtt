@@ -1,16 +1,16 @@
 WEBVTT
 
-00:00:00.500 --> 00:00:04.600 line:77%
-What can a robot map when it can barely see underwater?
+00:00:00.350 --> 00:00:04.600 line:77%
+How can an underwater robot tell which depth estimates to trust?
 
-00:00:05.000 --> 00:00:09.250 line:77%
-RIFT combines a single camera with three acoustic beams.
+00:00:05.000 --> 00:00:10.200 line:78%
+A depth model can assign distances to open water, creating surfaces that do not exist.
 
-00:00:09.750 --> 00:00:15.200 line:78%
-In cloudy water, a depth model can mistake open water for a solid surface.
+00:00:10.550 --> 00:00:14.350 line:78%
+Even a map with the right shape can have the wrong scale.
 
-00:00:15.600 --> 00:00:18.600 line:78%
-And even a possible shape can be wrong in size.
+00:00:14.750 --> 00:00:20.500 line:78%
+RIFT combines monocular vision with sparse acoustic ranges to recover metric 3-D maps.
 
 00:00:21.250 --> 00:00:26.500 line:78%
 RIFT starts with a frozen visual model that predicts relative depth from a sequence of images.

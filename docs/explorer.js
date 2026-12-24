@@ -115,9 +115,9 @@ function resize(){
  if(gl)gl.viewport(0,0,w,h);req()
 }
 new ResizeObserver(resize).observe(vp);resize();
-function pack(raw,layer){
- const frames=meta.source.length,poses=new Float32Array(raw,0,frames*12),bytes=new Uint8Array(raw,frames*48),arr=new Int16Array(raw,frames*48);
- if(bytes.byteLength!==layer.size*12)throw Error('Invalid point data');
+function pack(raw,display,layer){
+ const frames=meta.source.length,poses=new Float32Array(display),bytes=new Uint8Array(raw,frames*48),arr=new Int16Array(raw,frames*48);
+ if(poses.length!==sourceFrames.length*12||bytes.byteLength!==layer.size*12)throw Error('Invalid point data');
  const n=layer.size,xyz=new Float32Array(n*9),birth=new Uint16Array(n);
  for(let i=0,j=0;i<n;i++,j+=9){
   const x=arr[i*6]*layer.unit,y=arr[i*6+1]*layer.unit,z=arr[i*6+2]*layer.unit;
@@ -170,16 +170,17 @@ function draw(){
   cpu.putImageData(pix,0,0)
  }
  const edge='#081a2d',ink='#ffb946';
- // Start each stroke afresh. A cut must never create a line or an interpolated camera.
+ // Use the same display poses for the line, segment markers and moving frustum.
+ const route=[];
+ for(let i=0;i<=frame;i++)route.push(project(place(i)));
+ stroke(ctx,route,edge,5.4);stroke(ctx,route,ink,3);
  for(const section of sections){
   if(section.start>frame)break;
-  const xy=[];
-  for(let i=section.start;i<=Math.min(section.end,frame);i++)xy.push(project(place(sourceFrames[i])));
-  stroke(ctx,xy,edge,5.4);stroke(ctx,xy,ink,3);
-  circle(xy[0],4,edge);circle(xy[0],2.6,'#fff')
+  const xy=route[section.start];
+  circle(xy,4,edge);circle(xy,2.6,'#fff')
  }
  {
-  const original=sourceFrames[frame],ori=place(original),p0=project(ori),rot=data.poses,base=original*12;
+  const ori=place(frame),p0=route[frame],rot=data.poses,base=frame*12;
   const length=clamp(52*dpr/scale,.08,.34);
   const box=[[-.84,-.47],[.84,-.47],[.84,.47],[-.84,.47]].map(([a,b])=>project(ori.map((x,j)=>x+length*(rot[base+j*4]*a+rot[base+j*4+1]*b+rot[base+j*4+2]))));
   const clr=ink;
@@ -285,11 +286,11 @@ async function load(key){
  if(!meta){start();return}
  $('#wait').hidden=false;$('#wait').textContent='Loading '+labels[key]+'…';
  try{
-  const raw=await get('replay/'+key+'.bin','arrayBuffer');if(id!==token)return;
-  data=pack(raw,meta.layers[key]);loaded=key;if(gl)gl.bufferData(gl.ARRAY_BUFFER,data.xyz,gl.STATIC_DRAW);
+  const [raw,display]=await Promise.all([get('replay/'+key+'.bin','arrayBuffer'),get('replay/'+key+'.display.bin?v=6','arrayBuffer')]);if(id!==token)return;
+  data=pack(raw,display,meta.layers[key]);loaded=key;if(gl)gl.bufferData(gl.ARRAY_BUFFER,data.xyz,gl.STATIC_DRAW);
   $('#pathkey').textContent=labels[key]+' path';
   $('#play').disabled=vid.readyState<1;
-  $('#methodnote').textContent='Gold traces the '+labels[key]+' camera path within each segment. White dots mark segment starts. The source clock follows the original recording.';
+  $('#methodnote').textContent='Gold traces the '+labels[key]+' camera path. White dots mark segment starts.';
   viewpoint();showTime(frame);$('#wait').hidden=true
  }catch(e){if(id===token){$('#wait').textContent='Unable to load '+labels[key]+'. Select the method again to retry.';console.error(e)}}
 }
