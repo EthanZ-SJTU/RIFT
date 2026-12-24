@@ -7,7 +7,7 @@
   <img src="assets/fig_method_overview.png" width="96%" alt="RIFT Architecture Overview">
 </p>
 
-[Watch the overview · 2:30](https://ethanz-sjtu.github.io/RIFT/#video-abstract) · [Pool replay · 18 s](https://ethanz-sjtu.github.io/RIFT/media/rift-pool.mp4?v=3) · [Explore the 3-D map](https://ethanz-sjtu.github.io/RIFT/#explorer) · [Compare seven methods](https://ethanz-sjtu.github.io/RIFT/compare.html) · [View results](https://ethanz-sjtu.github.io/RIFT/#results)
+[Watch the overview · 2:30](https://ethanz-sjtu.github.io/RIFT/#video-abstract) · [Pool replay · 18 s](https://ethanz-sjtu.github.io/RIFT/media/rift-pool.mp4?v=5) · [Explore the 3-D map](https://ethanz-sjtu.github.io/RIFT/#explorer) · [Compare seven methods](https://ethanz-sjtu.github.io/RIFT/compare.html) · [View results](https://ethanz-sjtu.github.io/RIFT/#results)
 
 ## Overview
 
@@ -32,9 +32,9 @@ Feed-forward 3-D geometry models (e.g., Depth Anything 3, VGGT) predict dense de
 
 ## Video and interactive replay
 
-The [overview video](https://ethanz-sjtu.github.io/RIFT/#video-abstract) covers the method, simulation, experimental setup, pool trial and results. Select a chapter to start there, or [download the 1080p MP4](https://ethanz-sjtu.github.io/RIFT/media/rift-overview.mp4?v=3).
+The [overview video](https://ethanz-sjtu.github.io/RIFT/#video-abstract) covers the method, simulation, experimental setup, pool trial and results. Select a chapter to start there, or [download the 1080p MP4](https://ethanz-sjtu.github.io/RIFT/media/rift-overview.mp4?v=5).
 
-At [2:00 in the overview](https://ethanz-sjtu.github.io/RIFT/?t=120#video-abstract), the pool replay switches to six synchronized reconstructions. All panels use the same source frames, viewpoint, elevation colors and spatial scale. Each gold path is the estimate from the named method. The five baselines with the highest fixed-scale F-score in Table VI appear alongside RIFT. MapAnything remains available in the interactive view.
+At [1:56 in the overview](https://ethanz-sjtu.github.io/RIFT/?t=116#video-abstract), the pool replay switches to six synchronized reconstructions. All panels use the same source frames, viewpoint, elevation colors and spatial scale. Each gold path is the estimate from the named method. The five baselines with the highest fixed-scale F-score in Table VI appear alongside RIFT. MapAnything remains available in the interactive view.
 
 The [interactive replay](https://ethanz-sjtu.github.io/RIFT/#explorer) pairs the 3-D map with 540 onboard camera frames from seven pool segments. The clips play at 30 fps for 18 seconds. Drag the timeline or select S1–S7 to inspect individual poses. The source clock jumps at each cut, and each gold camera path begins at a white dot. These are offline reconstructions played at the original video speed.
 

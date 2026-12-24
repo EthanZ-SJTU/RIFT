@@ -7,7 +7,7 @@
 <meta property="og:title" content="RIFT | Underwater robot mapping"><meta property="og:image" content="https://ethanz-sjtu.github.io/RIFT/media/overview.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css?v=3"><link rel="stylesheet" href="results.css">
-<script defer src="explorer.js?v=3"></script><script defer src="results.js"></script>
+<script defer src="explorer.js?v=5"></script><script defer src="results.js"></script>
 </head>
 <body>
 <header id="top"><nav class="wide"><a class="wordmark" href="./" aria-label="RIFT home"><img src="mark.svg" width="37" height="33" alt="">RIFT</a>
@@ -20,9 +20,9 @@
 <div class="deck"><p>Watch RIFT map a simulated pool and reconstruct a real pool from onboard video.</p><a href="#explorer">Explore the point cloud <span aria-hidden="true">↓</span></a></div>
 <figure class="player">
 <div class="film-body"><div class="screen">
-<video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="media/overview.jpg" aria-label="RIFT research overview" aria-describedby="film-note" src="media/rift-overview.mp4?v=4">
-<track kind="captions" src="media/overview-en.vtt?v=4" srclang="en" label="English">
-<track kind="subtitles" src="media/overview-zh.vtt?v=4" srclang="zh-Hans" label="简体中文">
+<video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="media/overview.jpg" aria-label="RIFT research overview" aria-describedby="film-note" src="media/rift-overview.mp4?v=5">
+<track kind="captions" src="media/overview-en.vtt?v=5" srclang="en" label="English">
+<track kind="subtitles" src="media/overview-zh.vtt?v=5" srclang="zh-Hans" label="简体中文">
 Your browser does not support embedded video.
 </video>
 <button class="watch" type="button" aria-label="Play the RIFT overview"><svg viewBox="0 0 26 28" width="23" height="25" fill="currentColor" aria-hidden="true"><path d="M4 2.8Q4 .8 6 2L24 13Q25.5 14 24 15L6 26Q4 27 4 25Z"/></svg></button>
@@ -36,20 +36,20 @@ Your browser does not support embedded video.
 <button type="button" data-at="61"><span>1:01</span>Simulation</button>
 <button type="button" data-at="98"><span>1:38</span>Experiment setup</button>
 <button type="button" data-at="111"><span>1:51</span>Pool trial</button>
-<button type="button" data-at="120"><span>2:00</span>Six methods</button>
+<button type="button" data-at="116"><span>1:56</span>Six methods</button>
 <button type="button" data-at="129"><span>2:09</span>Results</button>
 </div>
 </div>
 <figcaption id="film-note">
-<a id="short-link" href="media/rift-pool.mp4?v=3"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M4 2 18 10 4 18Z"/></svg>Watch the pool replay <span>18 s</span></a>
+<a id="short-link" href="media/rift-pool.mp4?v=5"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M4 2 18 10 4 18Z"/></svg>Watch the pool replay <span>18 s</span></a>
 <label class="cc-select">Subtitles <select id="language" aria-label="Subtitles"><option value="-1">Off</option><option value="0">English</option><option value="1">简体中文</option></select></label>
-<a class="download" href="media/rift-overview.mp4?v=4" download="RIFT-Overview.mp4">Download overview <span>MP4 ↓</span></a>
+<a class="download" href="media/rift-overview.mp4?v=5" download="RIFT-Overview.mp4">Download overview <span>MP4 ↓</span></a>
 </figcaption>
 </figure>
 <dialog id="pool-dialog" aria-labelledby="short-title">
 <div class="short-head"><h2 id="short-title">Pool replay <span>18 s</span></h2><button type="button" aria-label="Close pool replay">×</button></div>
-<video id="pool-film" controls playsinline width="1920" height="1080" preload="none" src="media/rift-pool.mp4?v=3" aria-label="RIFT pool replay followed by six synchronized point clouds"></video>
-<div class="short-foot"><span>0:00 RIFT &nbsp; · &nbsp; 0:09 Six methods, shared view</span><a href="media/rift-pool.mp4?v=3" download="RIFT-Pool-1.mp4">Download MP4 ↓</a></div>
+<video id="pool-film" controls playsinline width="1920" height="1080" preload="none" src="media/rift-pool.mp4?v=5" aria-label="RIFT pool replay followed by six synchronized point clouds"></video>
+<div class="short-foot"><span>0:00 RIFT &nbsp; · &nbsp; 0:05 Six methods, shared view</span><a href="media/rift-pool.mp4?v=5" download="RIFT-Pool-1.mp4">Download MP4 ↓</a></div>
 </dialog>
 </section>
 <section id="explorer" aria-labelledby="explorer-title"><div class="wide">

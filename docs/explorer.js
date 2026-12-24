@@ -48,7 +48,8 @@ function playFilm(at){
  })
 }
 film.controls=false;
-const initialTime=Number(new URLSearchParams(location.search).get('t'));
+const requestedTime=Number(new URLSearchParams(location.search).get('t'));
+const initialTime=requestedTime===120?116:requestedTime; // Previous six-method chapter links
 if(initialTime>0&&chapters.some(b=>Number(b.dataset.at)===initialTime)){
  highlightChapter(initialTime);
  if(film.readyState>=1)film.currentTime=initialTime;
