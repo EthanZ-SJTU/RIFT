@@ -7,7 +7,7 @@
   <img src="assets/fig_method_overview.png" width="96%" alt="RIFT Architecture Overview">
 </p>
 
-[Watch the pool replay](https://ethanz-sjtu.github.io/RIFT/#video-abstract) · [Explore the 3-D map](https://ethanz-sjtu.github.io/RIFT/#explorer) · [Compare seven methods](https://ethanz-sjtu.github.io/RIFT/compare.html) · [View results](https://ethanz-sjtu.github.io/RIFT/#results)
+[Watch the overview · 2:30](https://ethanz-sjtu.github.io/RIFT/#video-abstract) · [Pool replay · 18 s](https://ethanz-sjtu.github.io/RIFT/media/rift-pool.mp4) · [Explore the 3-D map](https://ethanz-sjtu.github.io/RIFT/#explorer) · [Compare seven methods](https://ethanz-sjtu.github.io/RIFT/compare.html) · [View results](https://ethanz-sjtu.github.io/RIFT/#results)
 
 ## Overview
 
@@ -30,7 +30,13 @@ Feed-forward 3-D geometry models (e.g., Depth Anything 3, VGGT) predict dense de
 | Same paired windows | ATE ↓ | **1.31 cm** (DA3) | 1.61 cm |
 | Pool video, seven segments and 128 windows | Mean scale discrepancy ↓ | 8.45% (visual prior) | **1.36%** (ASC) |
 
-Pool video uses ranges derived from the registered pool model. The [interactive replay](https://ethanz-sjtu.github.io/RIFT/#explorer) shows the joint-gate, PA+, ASC and pruning variant. It joins the seven segment reconstructions with rigid transforms estimated from matched images and depth. The map stays fixed during visual transitions. The video replays offline results. Quantitative comparisons use the independently evaluated segments.
+## Video and interactive replay
+
+The [overview video](https://ethanz-sjtu.github.io/RIFT/#video-abstract) covers the method, simulation, experimental setup, pool trial and results. Select a chapter to start there, or [download the 1080p MP4](https://ethanz-sjtu.github.io/RIFT/media/rift-overview.mp4).
+
+The [interactive replay](https://ethanz-sjtu.github.io/RIFT/#explorer) pairs the 3-D map with 540 onboard camera frames from seven pool segments. The clips play at 30 fps for 18 seconds. Drag the timeline or select S1–S7 to inspect individual poses. The source clock jumps at each cut, and each gold camera path begins at a white dot. These are offline reconstructions played at the original video speed.
+
+The displayed RIFT variant uses the jointly trained gate, PA+, acoustic set calibration and multiview pruning. The three ranges come from the registered pool model. Image matches and depth in boundary views give rigid transforms that place all segments in a shared view. The same transforms apply to the six comparison methods. Quantitative evaluation uses the [individually registered segments](https://ethanz-sjtu.github.io/RIFT/compare.html).
 
 ## Repository Structure
 

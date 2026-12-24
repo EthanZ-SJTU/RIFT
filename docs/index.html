@@ -4,10 +4,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RIFT · Feed-Forward Visual–Acoustic 3-D Mapping for Underwater Robots in Turbid Water</title>
 <meta name="description" content="Watch an underwater robot map a pool, scrub its camera trajectory in 3-D, and compare seven methods with RIFT's experimental results.">
-<meta property="og:title" content="RIFT | Underwater robot mapping"><meta property="og:image" content="https://ethanz-sjtu.github.io/RIFT/media/poster.jpg">
+<meta property="og:title" content="RIFT | Underwater robot mapping"><meta property="og:image" content="https://ethanz-sjtu.github.io/RIFT/media/overview.jpg">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="results.css">
-<script defer src="explorer.js"></script><script defer src="results.js"></script>
+<link rel="stylesheet" href="site.css?v=2"><link rel="stylesheet" href="results.css">
+<script defer src="explorer.js?v=2"></script><script defer src="results.js"></script>
 </head>
 <body>
 <header id="top"><nav class="wide"><a class="wordmark" href="./" aria-label="RIFT home"><img src="mark.svg" width="37" height="33" alt="">RIFT</a>
@@ -17,37 +17,66 @@
 <main>
 <section class="wide intro" id="video-abstract">
 <h1><span>RIFT:</span> Feed-Forward Visual–Acoustic 3-D Mapping for Underwater Robots in Turbid Water</h1>
-<div class="deck"><p>Watch a tracked robot map a submerged structure as it moves through turbid water.</p><a href="#explorer">Explore the point cloud <span aria-hidden="true">↓</span></a></div>
-<figure class="player"><div class="screen"><video id="film" controls playsinline muted preload="none" width="1920" height="1080" poster="media/poster.jpg" aria-describedby="film-note" aria-label="RIFT 3-D reconstruction and synchronized onboard video" src="media/rift-pool.mp4">Your browser does not support embedded video.</video>
-<button class="watch" type="button" aria-label="Play the mapping video"><svg viewBox="0 0 26 28" width="23" height="25" fill="currentColor" aria-hidden="true"><path d="M4 2.8Q4 .8 6 2L24 13Q25.5 14 24 15L6 26Q4 27 4 25Z"/></svg></button></div>
-<figcaption id="film-note"><span><strong>Pool 1 · Offline replay</strong> &nbsp; Seven reconstructions at 1× speed, with transitions at 3×. The inset shows the synchronized onboard camera.</span><a href="media/rift-pool.mp4" download="RIFT-Pool-1.mp4">Download MP4 ↓</a></figcaption></figure>
+<div class="deck"><p>Watch RIFT map a simulated pool and reconstruct a real pool from onboard video.</p><a href="#explorer">Explore the point cloud <span aria-hidden="true">↓</span></a></div>
+<figure class="player">
+<div class="film-body"><div class="screen">
+<video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="media/overview.jpg" aria-label="RIFT research overview" aria-describedby="film-note" src="media/rift-overview.mp4">
+<track kind="captions" src="media/overview-en.vtt" srclang="en" label="English">
+<track kind="subtitles" src="media/overview-zh.vtt" srclang="zh-Hans" label="简体中文">
+Your browser does not support embedded video.
+</video>
+<button class="watch" type="button" aria-label="Play the RIFT overview"><svg viewBox="0 0 26 28" width="23" height="25" fill="currentColor" aria-hidden="true"><path d="M4 2.8Q4 .8 6 2L24 13Q25.5 14 24 15L6 26Q4 27 4 25Z"/></svg></button>
+</div>
+<div id="spoken" hidden></div></div>
+<div class="film-index" aria-label="Video chapters" role="group">
+<div class="index-head"><h2>Chapters</h2><span>2:30</span></div>
+<div class="index-list">
+<button type="button" data-at="0" aria-current="true"><span>0:00</span>Introduction</button>
+<button type="button" data-at="21"><span>0:21</span>Method</button>
+<button type="button" data-at="61"><span>1:01</span>Simulation</button>
+<button type="button" data-at="98"><span>1:38</span>Experiment setup</button>
+<button type="button" data-at="111"><span>1:51</span>Pool trial</button>
+<button type="button" data-at="129"><span>2:09</span>Results</button>
+</div>
+</div>
+<figcaption id="film-note">
+<a id="short-link" href="media/rift-pool.mp4?v=2"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M4 2 18 10 4 18Z"/></svg>Watch the pool replay <span>18 s</span></a>
+<label class="cc-select">Subtitles <select id="language" aria-label="Subtitles"><option value="-1">Off</option><option value="0">English</option><option value="1">简体中文</option></select></label>
+<a class="download" href="media/rift-overview.mp4" download="RIFT-Overview.mp4">Download overview <span>MP4 ↓</span></a>
+</figcaption>
+</figure>
+<dialog id="pool-dialog" aria-labelledby="short-title">
+<div class="short-head"><h2 id="short-title">Pool replay <span>18 s</span></h2><button type="button" aria-label="Close pool replay">×</button></div>
+<video id="pool-film" controls playsinline width="1920" height="1080" preload="none" src="media/rift-pool.mp4?v=2" aria-label="Point cloud replay with the synchronized onboard video"></video>
+<div class="short-foot"><span>Seven segments at original speed</span><a href="media/rift-pool.mp4?v=2" download="RIFT-Pool-1.mp4">Download MP4 ↓</a></div>
+</dialog>
 </section>
 <section id="explorer" aria-labelledby="explorer-title"><div class="wide">
-<div class="ex-lead"><div><h2 id="explorer-title">Explore the reconstruction</h2><p>Drag the timeline to move the camera through the map. Drag the scene to rotate it, then scroll or pinch to zoom.</p></div><a class="cmp" href="compare.html">Compare layers by segment ↗</a></div>
+<div class="ex-lead"><div><h2 id="explorer-title">Explore the reconstruction</h2><p>Scrub 18 seconds of pool footage or jump to a segment. Drag the map to rotate it, then scroll or pinch to zoom.</p></div><a class="cmp" href="compare.html">Compare layers by segment ↗</a></div>
 <div id="desk">
 <div class="pick" aria-label="Reconstruction method" role="group">
 <button data-method="rift" aria-pressed="true">RIFT (ours)</button><button data-method="da3">DA3</button><button data-method="vggt">VGGT</button><button data-method="omega">VGGT-Ω</button><button data-method="map">MapAnything</button><button data-method="wat">Wat3R</button><button data-method="cut">CUT3R</button></div>
 <div class="space" id="viewport">
 <canvas id="grid" aria-hidden="true"></canvas><canvas id="cloud" aria-hidden="true"></canvas><canvas id="route" tabindex="0" aria-label="Point cloud. Use arrow keys to rotate, plus and minus to zoom, and Home to reset the view."></canvas>
 <div id="views"><button data-view="orbit" aria-pressed="true">Oblique</button><button data-view="top">Top</button><button data-view="side">Side</button><button id="reset" title="Reset view" aria-label="Reset view">⟲</button></div>
-<div id="context"><span id="segname">Pool 1</span><span id="clock">74.90 s</span></div>
-<div id="info"><span class="keyline"></span><span id="pathkey">RIFT path</span><span id="gapkey"><i></i>Visual link</span></div>
+<div id="context"><span id="segname">Segment 7 / 7</span><span id="clock">17.97 / 18.00 s</span></div>
+<div id="info"><span class="keyline"></span><span id="pathkey">RIFT path</span></div>
 <div id="cam"><video id="inset" muted playsinline preload="none" width="768" height="432" aria-label="Onboard video synchronized to the trajectory"></video><span>ONBOARD</span></div>
 <div id="wait" role="status">Loading 3D data…</div>
 </div>
 <div id="bar">
 <button id="play" disabled title="Play or pause" aria-label="Play"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6 3L21 12L6 21Z"/></svg></button>
-<div class="timeline"><div id="bands"></div><input id="time" type="range" min="0" max="1407" step="1" value="1407" aria-label="Video time"></div>
+<div class="timeline"><div id="bands"></div><input id="time" type="range" min="0" max="539" step="1" value="539" aria-label="Pool replay time"></div>
 <select aria-label="Playback speed" id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
 </div>
 <div class="options"><div id="chapters" role="group" aria-label="Jump to a segment"></div>
 <div class="selopts"><label><input type="checkbox" id="grow" checked> Build over time</label><label><input type="checkbox" id="color"> Camera colors</label><label><input type="checkbox" id="camera" checked> Video</label></div>
 </div>
 </div>
-<div class="ex-note"><p id="methodnote"></p><details><summary>How the seven segments are joined</summary>
-<p>The recording spans 28.00–74.90 s. RIFT uses the joint gate, PA+, three model-derived ranges and multiview pruning for this replay. Each segment retains its estimated scale and internal camera motion. Matched features and depth from the two boundary views determine a rigid transform between segments. The six links use visual tracking and pose interpolation over intervals of up to three frames.</p>
-<p>The 1,408 frames include 540 original segment frames, 287 tracked transition frames and 581 interpolated transition frames. No points are added during transitions. The largest forward–backward registration discrepancy is 6.9 cm, between S6 and S7. The wireframe shows camera orientation, and the small circles mark segment starts.</p>
-<p>For display, the same rigid transforms place the six comparison methods in the assembled view. Their paths stop at segment boundaries. The <a href="compare.html">segment viewer</a> retains the original registration to the pool reference. Reported scores use those separate evaluations. The replay shows offline results at video speed.</p>
+<div class="ex-note"><p id="methodnote"></p><details><summary>How to read the replay</summary>
+<p>Seven segments from the pool recording contribute 540 frames at 30 fps. The replay lasts 18 seconds. The source clock jumps between segments, which span 28.00 to 74.90 seconds of the original video. The camera wireframe follows the estimated pose in each frame.</p>
+<p>RIFT combines the jointly trained gate, PA+, three ranges derived from the registered pool model, and multiview pruning. Matching features and depth in boundary views places each segment in a shared coordinate system while preserving its scale and internal motion.</p>
+<p>The six comparison methods use the same segment transforms for display. The <a href="compare.html">segment viewer</a> shows each reconstruction registered separately to the pool scan. Reported metrics use these separate evaluations. The animation replays offline reconstructions.</p>
 </details></div>
 </div></section>
 <section id="method" class="rift-paper" aria-labelledby="rp-method-title">
