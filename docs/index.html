@@ -20,9 +20,9 @@
 <div class="deck"><p>Watch RIFT map a simulated pool and reconstruct a real pool from onboard video.</p><a href="#explorer">Explore the point cloud <span aria-hidden="true">↓</span></a></div>
 <figure class="player">
 <div class="film-body"><div class="screen">
-<video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="media/overview.jpg" aria-label="RIFT research overview" aria-describedby="film-note" src="media/rift-overview.mp4?v=3">
-<track kind="captions" src="media/overview-en.vtt?v=3" srclang="en" label="English">
-<track kind="subtitles" src="media/overview-zh.vtt?v=3" srclang="zh-Hans" label="简体中文">
+<video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="media/overview.jpg" aria-label="RIFT research overview" aria-describedby="film-note" src="media/rift-overview.mp4?v=4">
+<track kind="captions" src="media/overview-en.vtt?v=4" srclang="en" label="English">
+<track kind="subtitles" src="media/overview-zh.vtt?v=4" srclang="zh-Hans" label="简体中文">
 Your browser does not support embedded video.
 </video>
 <button class="watch" type="button" aria-label="Play the RIFT overview"><svg viewBox="0 0 26 28" width="23" height="25" fill="currentColor" aria-hidden="true"><path d="M4 2.8Q4 .8 6 2L24 13Q25.5 14 24 15L6 26Q4 27 4 25Z"/></svg></button>
@@ -43,7 +43,7 @@ Your browser does not support embedded video.
 <figcaption id="film-note">
 <a id="short-link" href="media/rift-pool.mp4?v=3"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M4 2 18 10 4 18Z"/></svg>Watch the pool replay <span>18 s</span></a>
 <label class="cc-select">Subtitles <select id="language" aria-label="Subtitles"><option value="-1">Off</option><option value="0">English</option><option value="1">简体中文</option></select></label>
-<a class="download" href="media/rift-overview.mp4?v=3" download="RIFT-Overview.mp4">Download overview <span>MP4 ↓</span></a>
+<a class="download" href="media/rift-overview.mp4?v=4" download="RIFT-Overview.mp4">Download overview <span>MP4 ↓</span></a>
 </figcaption>
 </figure>
 <dialog id="pool-dialog" aria-labelledby="short-title">
@@ -53,7 +53,7 @@ Your browser does not support embedded video.
 </dialog>
 </section>
 <section id="explorer" aria-labelledby="explorer-title"><div class="wide">
-<div class="ex-lead"><div><h2 id="explorer-title">Explore the reconstruction</h2><p>Scrub 18 seconds of pool footage or jump to a segment. Drag the map to rotate it, then scroll or pinch to zoom.</p></div><a class="cmp" href="compare.html">Compare layers by segment ↗</a></div>
+<div class="ex-lead"><div><h2 id="explorer-title">Explore the reconstruction</h2><p>Scrub 18 seconds of pool footage or jump to a segment. Drag the map to rotate it, then scroll or pinch to zoom.</p></div><a class="cmp" href="compare.html?v=4">Compare layers by segment ↗</a></div>
 <div id="desk">
 <div class="pick" aria-label="Reconstruction method" role="group">
 <button data-method="rift" aria-pressed="true">RIFT (ours)</button><button data-method="da3">DA3</button><button data-method="vggt">VGGT</button><button data-method="omega">VGGT-Ω</button><button data-method="map">MapAnything</button><button data-method="wat">Wat3R</button><button data-method="cut">CUT3R</button></div>
@@ -76,8 +76,8 @@ Your browser does not support embedded video.
 </div>
 <div class="ex-note"><p id="methodnote"></p><details><summary>How to read the replay</summary>
 <p>Seven segments from the pool recording contribute 540 frames at 30 fps. The replay lasts 18 seconds. The source clock jumps between segments, which span 28.00 to 74.90 seconds of the original video. The camera wireframe follows the estimated pose in each frame.</p>
-<p>RIFT combines the jointly trained gate, PA+, three ranges derived from the registered pool model, and multiview pruning. Matching features and depth in boundary views places each segment in a shared coordinate system while preserving its scale and internal motion.</p>
-<p>The six comparison methods use the same segment transforms for display. The <a href="compare.html">segment viewer</a> shows each reconstruction registered separately to the pool scan. Reported metrics use these separate evaluations. The animation replays offline reconstructions.</p>
+<p>RIFT combines the jointly trained gate, PA+, acoustic set calibration, and multiview pruning. Matching features and depth in boundary views places each segment in a shared coordinate system while preserving its scale and internal motion.</p>
+<p>The six comparison methods use the same segment transforms for display. The <a href="compare.html?v=4">segment viewer</a> shows each reconstruction registered separately to the pool scan. Reported metrics use these separate evaluations. The animation replays offline reconstructions.</p>
 </details></div>
 </div></section>
 <section id="method" class="rift-paper" aria-labelledby="rp-method-title">
@@ -157,7 +157,7 @@ Your browser does not support embedded video.
 </figcaption></figure>
 <figure class="rp-figure">
 <a class="rp-enlarge" href="figures/fig09.png" data-figure="9" aria-label="Enlarge Figure 9. Three-beam scale recovery">
-<img width="1440" height="553" loading="lazy" decoding="async" src="figures/fig09_sm.webp" alt="Model-derived beam footprints, the matching camera view at 33.7 seconds and scale discrepancies across seven pool segments.">
+<img width="1440" height="553" loading="lazy" decoding="async" src="figures/fig09_sm.webp" alt="Beam footprints, the matching camera view at 33.7 seconds and scale discrepancies across seven pool segments.">
 </a>
 <figcaption><span><span class="rp-number">Fig. 9</span>Three-beam scale recovery</span>
 <a class="rp-open" data-figure="9" href="figures/fig09.png" aria-label="Open Figure 9 at full resolution"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m-6 0 6-6M10 20H4v-6m6 0-6 6"/></svg><span>Expand</span></a>
@@ -277,9 +277,9 @@ Your browser does not support embedded video.
 </tbody></table></div>
 </div>
 <div class="rp-panel rp-table-panel" id="rp-tab-p5" aria-labelledby="rp-tab-t5" role="tabpanel">
-<p class="rp-finding">On seven pool segments, RIFT reached 55.47% fixed-scale F₁ and a mean scale discrepancy of 1.36% using ranges derived from the registered pool model.</p>
+<p class="rp-finding">On seven pool segments, RIFT reached 55.47% fixed-scale F₁ and a mean scale discrepancy of 1.36%.</p>
 <div class="rp-scroll" tabindex="0" role="region" aria-label="Pool video"><table class="rift-data">
-<caption><span>Table VI. Pool video with model-derived ranges. Means over seven segments (128 windows). Sim. and joint denote gate training on simulation alone and on simulated and real images, respectively. e<sub>s</sub>, P, R, and F₁ are percentages. D is in centimeters.</span></caption>
+<caption><span>Table VI. Offline evaluation on pool video. Means over seven segments (128 windows). Sim. and joint denote gate training on simulation alone and on simulated and real images, respectively. e<sub>s</sub>, P, R, and F₁ are percentages. D is in centimeters.</span></caption>
 <colgroup span="1"></colgroup><colgroup span="3"></colgroup><colgroup span="1"></colgroup><colgroup span="4"></colgroup><colgroup span="4"></colgroup>
 <thead>
 <tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="3">Configuration</th><th scope="col" rowspan="2">e<sub>s</sub> ↓</th><th scope="colgroup" colspan="4">Similarity registration</th><th scope="colgroup" colspan="4">Fixed scale</th></tr>

@@ -47,7 +47,7 @@
         <section class="feed">
           <div class="row"><h2>Robot camera</h2><span id="sample"></span></div>
           <div class="image"><img id="still" alt="Synchronized underwater camera sample" hidden><canvas width="672" height="372" id="footprints"></canvas></div>
-          <div class="sublabel">Model-derived beam ranges</div><div id="ranges" aria-label="Model-derived beam ranges"></div>
+          <div class="sublabel">Beam ranges</div><div id="ranges" aria-label="Beam ranges"></div>
           <div class="position"><span>Position (m)</span><output id="xyz">—</output></div>
         </section>
         <section class="layers">
@@ -62,7 +62,7 @@
       <div class="notes">
         <p><b>Registration.</b> Each map is registered to the pool reference model within the selected segment. The model provides spatial context. Each colored line traces a method’s camera path. Toggle the reference or use Fit to see the full extent of all selected layers.</p>
         <p><b>Camera replay.</b> The moving frustum, coordinates and sampled frames use the RIFT path with joint gate training, acoustic scale calibration and pruning. Timestamps follow the source video. Map layers show the completed reconstruction for the segment.</p>
-        <p><b>Beam geometry.</b> Three model-derived ranges locate the projected footprints. The left, center and right beams are red, green and blue. The pool video supplies the images, and the registered pool geometry supplies the ranges.</p>
+        <p><b>Beam geometry.</b> The left, center and right beams are red, green and blue.</p>
       </div>
     </details>
     <noscript>This comparison requires JavaScript. <a href="./#explorer">Return to the project page.</a></noscript>

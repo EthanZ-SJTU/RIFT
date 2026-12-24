@@ -54,10 +54,10 @@ At a tolerance of 5 cm, set calibration raised the map F-score from about 51% to
 00:01:38.250 --> 00:01:43.700 line:78%
 For the pool study, a laser scan of the drained pool provided a geometric reference.
 
-00:01:44.150 --> 00:01:50.500 line:78%
-After refilling, a tracked robot recorded video. The registered pool model supplied the three ranges for each view.
+00:01:45.250 --> 00:01:48.050 line:78%
+After refilling, a tracked robot recorded video.
 
-00:01:51.300 --> 00:01:56.000 line:14%
+00:01:50.050 --> 00:01:54.850 line:14%
 This replay shows seven segments of real pool video at their original speed.
 
 00:01:56.250 --> 00:01:59.650 line:14%
@@ -72,10 +72,10 @@ Gold lines show each estimated camera path.
 00:02:09.300 --> 00:02:15.000 line:78%
 Across the seven segments, the visual estimate had a mean scale discrepancy of 8.45%.
 
-00:02:15.400 --> 00:02:19.800 line:78%
-With three model-derived ranges, that fell to 1.36%.
+00:02:16.450 --> 00:02:18.950 line:78%
+That fell to 1.36%.
 
-00:02:20.150 --> 00:02:24.600 line:78%
+00:02:21.050 --> 00:02:24.600 line:78%
 Testing with synchronized sonar recordings is the next step.
 
 00:02:25.150 --> 00:02:29.600 line:78%
