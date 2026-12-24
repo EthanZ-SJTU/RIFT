@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f8fa">
+  <title>Pool segment comparison · RIFT</title>
+  <meta name="description" content="Compare registered 3D reconstructions and camera paths from seven underwater robot video segments.">
+  <link rel="stylesheet" href="compare-style.css">
+  <script defer src="compare-view.js"></script>
+</head>
+<body>
+  <header>
+    <nav><a href="./" class="brand" aria-label="RIFT home"><img src="mark.svg" width="30" height="30" alt="">RIFT</a><a href="./#explorer" class="back">← Back to full replay</a></nav>
+  </header>
+  <main>
+    <div class="intro"><div><p class="eyebrow">Pool 1 &nbsp; / &nbsp; 3D comparison</p><h1>Compare reconstructions</h1></div>
+      <p>Inspect the same pool segment across seven methods. Select layers to overlay their maps and camera paths on the reference model.</p>
+    </div>
+    <div id="segments" role="group" aria-label="Choose a pool segment"></div>
+    <div class="workspace">
+      <section class="viewer" aria-label="3D point cloud and trajectory">
+        <div class="scene">
+          <div class="cameras" role="group" aria-label="Viewpoint">
+            <button data-view="oblique" aria-pressed="true">Oblique</button><button data-view="top" aria-pressed="false">Top</button><button data-view="side" aria-pressed="false">Side</button><button data-view="follow" aria-pressed="false">Follow</button>
+            <button id="fit" title="Fit all visible layers" aria-label="Fit all visible layers"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg> Fit</button>
+          </div>
+          <div class="plot" tabindex="0" aria-label="Drag or use arrow keys to orbit. Use plus and minus to zoom.">
+            <canvas id="cloud"></canvas><canvas id="overlay"></canvas>
+            <div id="loading" role="status">Loading pool segment…</div>
+          </div>
+          <div class="plot-tools">
+            <div><label><input type="checkbox" id="camera" checked> Camera</label><label><input type="checkbox" id="beams" checked> Beams</label></div>
+            <label class="point">Point size <input id="size" type="range" min="0.8" max="5.8" step="0.2" value="2.4"></label>
+          </div>
+        </div>
+        <div class="transport">
+          <button id="play" disabled aria-label="Play segment"><svg viewBox="0 0 20 20" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg></button>
+          <output id="time" for="seek">—</output>
+          <input id="seek" aria-label="Camera timestamp" type="range" min="0" max="1" value="0" step="0.001" disabled>
+          <span id="end"></span>
+          <select id="speed" aria-label="Playback speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+        </div>
+        <div class="legend"><span id="counts"></span><span class="desktop">Drag to orbit · Scroll to zoom · Right-drag to pan</span><span class="mobile">Drag to orbit · Pinch to zoom</span></div>
+      </section>
+      <aside>
+        <section class="feed">
+          <div class="row"><h2>Robot camera</h2><span id="sample"></span></div>
+          <div class="image"><img id="still" alt="Synchronized underwater camera sample" hidden><canvas width="672" height="372" id="footprints"></canvas></div>
+          <div class="sublabel">Model-derived beam ranges</div><div id="ranges" aria-label="Model-derived beam ranges"></div>
+          <div class="position"><span>Position (m)</span><output id="xyz">—</output></div>
+        </section>
+        <section class="layers">
+          <div class="row"><h2>Map layers</h2><button id="reset">Reset layers</button></div>
+          <div id="methods"></div>
+          <div class="color"><span>Point colors</span><select id="palette" aria-label="Point colors"><option value="method">By method</option><option value="rgb">Scene RGB</option></select></div>
+        </section>
+      </aside>
+    </div>
+    <details>
+      <summary>How to read the comparison</summary>
+      <div class="notes">
+        <p><b>Registration.</b> Each map is registered to the pool reference model within the selected segment. The model provides spatial context. Each colored line traces a method’s camera path. Toggle the reference or use Fit to see the full extent of all selected layers.</p>
+        <p><b>Camera replay.</b> The moving frustum, coordinates and sampled frames use the RIFT path with joint gate training, acoustic scale calibration and pruning. Timestamps follow the source video. Map layers show the completed reconstruction for the segment.</p>
+        <p><b>Beam geometry.</b> Three model-derived ranges locate the projected footprints. The left, center and right beams are red, green and blue. The pool video supplies the images, and the registered pool geometry supplies the ranges.</p>
+      </div>
+    </details>
+    <noscript>This comparison requires JavaScript. <a href="./#explorer">Return to the project page.</a></noscript>
+  </main>
+</body>
+</html>

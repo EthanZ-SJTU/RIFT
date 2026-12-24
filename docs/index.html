@@ -1,1139 +1,301 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RIFT: Metric Underwater 3D Reconstruction</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-alt: #f1f5f9;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #0284c7;
-      --accent-dark: #0369a1;
-      --accent-soft: #e0f2fe;
-      --radius: 14px;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-
-    /* Hero */
-    header.hero {
-      background: radial-gradient(circle at 15% 15%, #e0f2fe 0%, #f8fafc 45%, #ffffff 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 56px 0 44px;
-      text-align: center;
-    }
-    .venue-pill {
-      display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      margin-bottom: 16px;
-    }
-    h1.paper-title {
-      font-size: clamp(1.75rem, 3.2vw, 2.65rem);
-      line-height: 1.2;
-      font-weight: 700;
-      margin: 0 auto 14px;
-      max-width: 960px;
-      letter-spacing: -0.02em;
-    }
-    .subtitle {
-      max-width: 820px;
-      margin: 0 auto 24px;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 20px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-      transition: all 0.15s ease;
-      cursor: pointer;
-    }
-    .btn:hover { transform: translateY(-1px); text-decoration: none; border-color: #cbd5e1; }
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-    .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
-    .btn-disabled { opacity: 0.72; cursor: default; }
-
-    /* Sections */
-    section { padding: 52px 0; }
-    section.alt-bg { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    h2.sec-title {
-      font-size: 1.65rem;
-      font-weight: 700;
-      margin: 0 0 10px;
-      letter-spacing: -0.015em;
-    }
-    p.sec-lead {
-      color: var(--muted);
-      margin: 0 0 26px;
-      max-width: 820px;
-    }
-
-    /* Cards */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 22px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      margin-top: 22px;
-    }
-    .module-card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--accent-dark); }
-    .module-card p { margin: 0; font-size: 0.93rem; color: var(--muted); }
-
-    /* Video Abstract Placeholder */
-    .video-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: var(--radius);
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0c4a6e 100%);
-      border: 1px solid #334155;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #f8fafc;
-      text-align: center;
-      padding: 28px;
-      box-shadow: var(--shadow);
-    }
-    .play-badge {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: rgba(56, 189, 248, 0.2);
-      border: 2px solid #38bdf8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
-      font-size: 1.6rem;
-    }
-    .video-box h3 { margin: 0 0 8px; font-size: 1.25rem; }
-    .video-box p { margin: 0; max-width: 560px; color: #cbd5e1; font-size: 0.94rem; }
-
-    /* Interactive 3D Explorer */
-    .explorer-shell {
-      display: grid;
-      grid-template-columns: 1.65fr 1fr;
-      gap: 18px;
-      align-items: stretch;
-    }
-    @media (max-width: 960px) {
-      .explorer-shell { grid-template-columns: 1fr; }
-    }
-    .viewport-wrap {
-      position: relative;
-      background: #0b1120;
-      border-radius: var(--radius);
-      overflow: hidden;
-      min-height: 540px;
-      border: 1px solid #1e293b;
-      box-shadow: var(--shadow);
-    }
-    #three-canvas { width: 100%; height: 100%; min-height: 540px; display: block; }
-    .hud-top {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      right: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      pointer-events: none;
-    }
-    .hud-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      pointer-events: auto;
-    }
-    .hud-btn {
-      background: rgba(15, 23, 42, 0.82);
-      color: #e2e8f0;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      backdrop-filter: blur(6px);
-    }
-    .hud-btn:hover { background: rgba(2, 132, 199, 0.85); border-color: #38bdf8; }
-    .hud-btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
-    .hud-bottom {
-      position: absolute;
-      bottom: 12px;
-      left: 12px;
-      right: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      pointer-events: none;
-      font-size: 0.78rem;
-      color: #cbd5e1;
-    }
-    .hud-pill {
-      background: rgba(15, 23, 42, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      padding: 6px 10px;
-      border-radius: 8px;
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .loading-badge {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: rgba(15, 23, 42, 0.9);
-      color: #f8fafc;
-      padding: 12px 18px;
-      border-radius: 10px;
-      border: 1px solid #38bdf8;
-      font-size: 0.9rem;
-      font-weight: 600;
-      display: none;
-      z-index: 5;
-    }
-
-    /* Side Control Panel */
-    .side-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .panel-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-    }
-    .panel-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      margin: 0 0 10px;
-    }
-    .seg-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-    .seg-btn {
-      padding: 6px 4px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface-alt);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--text);
-    }
-    .seg-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .timeline-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .play-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .play-btn:hover { background: var(--accent-dark); }
-    input[type="range"].timeline-slider {
-      flex: 1;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-    .frame-canvas-wrap {
-      position: relative;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #0f172a;
-      margin-top: 8px;
-    }
-    #frame-canvas {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .telemetry-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-top: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-    .telemetry-item {
-      background: var(--surface-alt);
-      padding: 5px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-    }
-    .method-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-    .method-item {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      user-select: none;
-    }
-    .swatch {
-      width: 11px;
-      height: 11px;
-      border-radius: 3px;
-      flex-shrink: 0;
-    }
-
-    /* Tables */
-    .table-wrap { overflow-x: auto; margin-top: 14px; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      background: var(--surface);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-    th, td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      text-align: right;
-      white-space: nowrap;
-    }
-    th:first-child, td:first-child { text-align: left; font-weight: 600; }
-    thead th {
-      background: var(--surface-alt);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.82rem;
-    }
-    tr.ours-row { background: #f0f9ff; }
-    .best { font-weight: 700; color: #0369a1; }
-
-    /* Figures Gallery */
-    .fig-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 18px;
-      margin-top: 20px;
-    }
-    .fig-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-    .fig-card:hover { transform: translateY(-2px); }
-    .fig-card img { width: 100%; height: 220px; object-fit: contain; background: #fff; padding: 8px; display: block; }
-    .fig-cap { padding: 12px 16px; border-top: 1px solid var(--border); font-size: 0.86rem; color: var(--muted); }
-    .fig-cap strong { color: var(--text); display: block; margin-bottom: 3px; }
-
-    /* BibTeX */
-    pre.bibtex {
-      background: #0f172a;
-      color: #e2e8f0;
-      padding: 18px;
-      border-radius: var(--radius);
-      overflow-x: auto;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.84rem;
-      line-height: 1.55;
-      margin: 0;
-    }
-
-    /* Lightbox */
-    #lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.88);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 999;
-      padding: 24px;
-    }
-    #lightbox img { max-width: 95vw; max-height: 88vh; border-radius: 10px; background: #fff; padding: 8px; }
-
-    footer {
-      text-align: center;
-      padding: 28px 16px;
-      color: var(--muted);
-      font-size: 0.86rem;
-      border-top: 1px solid var(--border);
-    }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RIFT · Feed-Forward Visual–Acoustic 3-D Mapping for Underwater Robots in Turbid Water</title>
+<meta name="description" content="Watch an underwater robot map a pool, scrub its camera trajectory in 3-D, and compare seven methods with RIFT's experimental results.">
+<meta property="og:title" content="RIFT | Underwater robot mapping"><meta property="og:image" content="https://ethanz-sjtu.github.io/RIFT/media/poster.jpg">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="results.css">
+<script defer src="explorer.js"></script><script defer src="results.js"></script>
 </head>
 <body>
-
-<header class="hero">
-  <div class="container">
-    <div class="venue-pill">Under Review &middot; Underwater 3D Feed-Forward Reconstruction</div>
-    <h1 class="paper-title">RIFT: Metric Underwater 3D Reconstruction via Dual-Threshold Measurability Gating and Acoustic-Visual Scale Prior</h1>
-    <p class="subtitle">
-      A zero-shot metric underwater 3D reconstruction pipeline combining Depth-Anything-3 with a lightweight Measurability Gate, Pose-Anchored Global Alignment, and a 3-beam Acoustic-Visual Scale Prior.
-    </p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="https://github.com/chenz128/RIFT" target="_blank" rel="noopener">
-        <span>GitHub Code</span>
-      </a>
-      <a class="btn" href="#interactive-3d">
-        <span>Interactive 3D Explorer</span>
-      </a>
-      <a class="btn" href="#video-abstract">
-        <span>Video Abstract</span>
-      </a>
-      <a class="btn" href="#results">
-        <span>Benchmarks &amp; Figures</span>
-      </a>
-      <span class="btn btn-disabled" title="Paper PDF link will be added upon release">
-        <span>Paper PDF (Coming Soon)</span>
-      </span>
-    </div>
-  </div>
-</header>
-
-<section id="video-abstract">
-  <div class="container">
-    <h2 class="sec-title">Video Abstract</h2>
-    <p class="sec-lead">Overview of RIFT's underwater measurability gating, pose-anchored scale propagation, and physical pool validation.</p>
-    <!-- Replace this placeholder with <video controls src="assets/video_abstract.mp4"> or an <iframe> embed when ready -->
-    <div class="video-box">
-      <div class="play-badge">&#9654;</div>
-      <h3>Video Abstract Placeholder (16:9)</h3>
-      <p>The narrated video abstract demonstrating underwater feed-forward 3D mapping, 3-beam acoustic ranging, and physical pool trials will be embedded here shortly.</p>
-    </div>
-  </div>
+<header id="top"><nav class="wide"><a class="wordmark" href="./" aria-label="RIFT home"><img src="mark.svg" width="37" height="33" alt="">RIFT</a>
+<div class="navlinks"><a href="#video-abstract">Video</a><a href="#explorer">3D explorer</a><a href="#method">Method</a><a href="#results">Results</a></div>
+<a class="repo" href="https://github.com/EthanZ-SJTU/RIFT" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main>
+<section class="wide intro" id="video-abstract">
+<h1><span>RIFT:</span> Feed-Forward Visual–Acoustic 3-D Mapping for Underwater Robots in Turbid Water</h1>
+<div class="deck"><p>Watch a tracked robot map a submerged structure as it moves through turbid water.</p><a href="#explorer">Explore the point cloud <span aria-hidden="true">↓</span></a></div>
+<figure class="player"><div class="screen"><video id="film" controls playsinline muted preload="none" width="1920" height="1080" poster="media/poster.jpg" aria-describedby="film-note" aria-label="RIFT 3-D reconstruction and synchronized onboard video" src="media/rift-pool.mp4">Your browser does not support embedded video.</video>
+<button class="watch" type="button" aria-label="Play the mapping video"><svg viewBox="0 0 26 28" width="23" height="25" fill="currentColor" aria-hidden="true"><path d="M4 2.8Q4 .8 6 2L24 13Q25.5 14 24 15L6 26Q4 27 4 25Z"/></svg></button></div>
+<figcaption id="film-note"><span><strong>Pool 1 · Offline replay</strong> &nbsp; Seven reconstructions at 1× speed, with transitions at 3×. The inset shows the synchronized onboard camera.</span><a href="media/rift-pool.mp4" download="RIFT-Pool-1.mp4">Download MP4 ↓</a></figcaption></figure>
 </section>
-
-<section id="platform" class="alt-bg">
-  <div class="container">
-    <h2 class="sec-title">Underwater Robot &amp; Sensor Platform</h2>
-    <p class="sec-lead">Autonomous underwater vehicle equipped with a monocular camera and a 3-beam 12&deg; forward-looking ultrasonic ranging array.</p>
-    <div class="card" style="padding: 14px;">
-      <img src="assets/figs/fig_platform_overview.png" alt="Underwater Robot and Sensor Rig Overview" style="width:100%; border-radius:8px; display:block;" />
-    </div>
-  </div>
-</section>
-
-<section id="method">
-  <div class="container">
-    <h2 class="sec-title">Method Overview</h2>
-    <p class="sec-lead">RIFT decouples feed-forward geometric prediction from underwater water-column filtering and metric scale recovery.</p>
-    <div class="card" style="padding: 14px;">
-      <img src="assets/figs/fig_method_overview.png" alt="RIFT Method Overview" style="width:100%; border-radius:8px; display:block;" />
-    </div>
-    <div class="grid-3">
-      <div class="card module-card">
-        <h3>1. Dual-Threshold Measurability Gate (MG)</h3>
-        <p>Lightweight MLP head predicting per-pixel measurability probability from DINOv2-L features in <strong>15.7 ms</strong>, removing turbid water-column floaters without altering upstream depth-network predictions.</p>
-      </div>
-      <div class="card module-card">
-        <h3>2. Pose-Anchored Global Alignment (PA+)</h3>
-        <p>Stabilizes relative scale and rigid camera poses across sliding 8-frame windows via visual-inertial/pose anchoring, preventing long-trajectory drift under low-texture underwater conditions.</p>
-      </div>
-      <div class="card module-card">
-        <h3>3. Acoustic-Visual Scale Prior (ASC + Bayes-VSP)</h3>
-        <p>Fuses 3-beam 12&deg; ultrasonic ranges via trimmed RANSAC and Bayesian visual scale priors, cutting physical pool scale error to <strong>1.36%</strong> (vs. 44&ndash;59% for uncalibrated baselines).</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="interactive-3d">
-  <div class="container">
-    <h2 class="sec-title">Interactive 3D Feed-Forward Reconstruction &amp; Trajectory Explorer</h2>
-    <p class="sec-lead">
-      Orbit freely around any reconstructed 3D point cloud (drag to rotate, scroll to zoom, right-drag to pan). Scrub the <strong>Trajectory Timeline</strong> or press <strong>Play</strong> to move the animated camera frustum and 3-beam ultrasonic cones (L/C/R) along the trajectory, synchronized with the real underwater frame.
-    </p>
-
-    <div class="explorer-shell">
-      <div class="viewport-wrap">
-        <div id="loading-badge" class="loading-badge">Loading 3D segment...</div>
-        <div id="three-canvas"></div>
-        <div class="hud-top">
-          <div class="hud-group">
-            <button class="hud-btn active" data-cam="oblique">Oblique</button>
-            <button class="hud-btn" data-cam="top">Top-Down</button>
-            <button class="hud-btn" data-cam="side">Side</button>
-            <button class="hud-btn" data-cam="follow">Follow Camera</button>
-          </div>
-          <div class="hud-group">
-            <button class="hud-btn" id="btn-toggle-frustum">Frustum &amp; Beams: ON</button>
-            <button class="hud-btn" id="btn-reset-cam">Reset View</button>
-          </div>
-        </div>
-        <div class="hud-bottom">
-          <div class="hud-pill">
-            <span>Point Size</span>
-            <input id="pt-size" type="range" min="1" max="6" step="0.5" value="2.5" style="width:90px; accent-color:#38bdf8;" />
-            <span id="pt-size-val">2.5</span>
-          </div>
-          <div class="hud-pill" id="hud-pts-info">Ready</div>
-        </div>
-      </div>
-
-      <div class="side-panel">
-        <div class="panel-box">
-          <div class="panel-title">Physical Pool Motion Segment</div>
-          <div class="seg-tabs" id="seg-tabs">
-            <button class="seg-btn active" data-seg="mseg1">Seg 1</button>
-            <button class="seg-btn" data-seg="mseg2">Seg 2</button>
-            <button class="seg-btn" data-seg="mseg3">Seg 3</button>
-            <button class="seg-btn" data-seg="mseg4">Seg 4</button>
-            <button class="seg-btn" data-seg="mseg5">Seg 5</button>
-            <button class="seg-btn" data-seg="mseg6">Seg 6</button>
-            <button class="seg-btn" data-seg="mseg7">Seg 7</button>
-          </div>
-        </div>
-
-        <div class="panel-box">
-          <div class="panel-title">Synchronized Trajectory &amp; Camera Viewpoint</div>
-          <div class="timeline-controls">
-            <button class="play-btn" id="btn-play" title="Play / Pause">&#9654;</button>
-            <input type="range" id="timeline-slider" class="timeline-slider" min="0" max="41" value="0" />
-            <select id="play-speed" style="border:1px solid var(--border); border-radius:6px; padding:4px 6px; font-size:0.78rem;">
-              <option value="0.5">0.5x</option>
-              <option value="1" selected>1x</option>
-              <option value="2">2x</option>
-            </select>
-          </div>
-          <div class="frame-canvas-wrap">
-            <canvas id="frame-canvas" width="336" height="186"></canvas>
-          </div>
-          <div class="telemetry-grid">
-            <div class="telemetry-item" id="tel-time">t = 0.00 s</div>
-            <div class="telemetry-item" id="tel-pos">xyz = (0.00, 0.00, 0.00)</div>
-            <div class="telemetry-item" id="tel-sonar" style="grid-column: span 2;">Sonar L/C/R: -- / -- / -- m</div>
-          </div>
-        </div>
-
-        <div class="panel-box">
-          <div class="panel-title">Point Cloud &amp; Trajectory Layers</div>
-          <div class="method-list" id="method-list"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="results" class="alt-bg">
-  <div class="container">
-    <h2 class="sec-title">Quantitative Results &amp; Runtime</h2>
-    <p class="sec-lead">RIFT achieves metric-scale reconstruction with highest F1 and lowest Chamfer accuracy across both synthetic underwater benchmarks and real physical pool trials.</p>
-
-    <div class="card" style="margin-bottom: 22px;">
-      <h3 style="margin-top:0;">Physical Pool Zero-Shot Benchmark (7 Motion Segments, 180s Sequence)</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Method</th>
-              <th>|s &minus; 1| (%) &darr;</th>
-              <th>Sim(3) P (%) &uarr;</th>
-              <th>Sim(3) R (%) &uarr;</th>
-              <th>Sim(3) F1 (%) &uarr;</th>
-              <th>Sim(3) Acc (cm) &darr;</th>
-              <th>Metric M-P (%) &uarr;</th>
-              <th>Metric M-F1 (%) &uarr;</th>
-              <th>Metric M-Acc (cm) &darr;</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>DA3</td><td>44.45</td><td>73.24</td><td>27.19</td><td>37.41</td><td>4.03</td><td>4.49</td><td>5.39</td><td>38.30</td></tr>
-            <tr><td>VGGT</td><td>58.77</td><td>40.76</td><td>11.98</td><td>16.92</td><td>8.03</td><td>3.27</td><td>3.81</td><td>43.25</td></tr>
-            <tr><td>VGGT-&Omega;</td><td>52.71</td><td>73.28</td><td>31.49</td><td>41.61</td><td>4.50</td><td>8.42</td><td>9.52</td><td>39.96</td></tr>
-            <tr><td>MapAnything</td><td>48.94</td><td>38.67</td><td>24.33</td><td>28.80</td><td>7.36</td><td>12.71</td><td>12.97</td><td>34.81</td></tr>
-            <tr><td>Wat3R</td><td>59.78</td><td>55.87</td><td>20.53</td><td>27.70</td><td>6.27</td><td>2.64</td><td>3.24</td><td>40.32</td></tr>
-            <tr><td>CUT3R</td><td>55.85</td><td>54.08</td><td>17.85</td><td>24.51</td><td>6.98</td><td>5.12</td><td>5.47</td><td>34.12</td></tr>
-            <tr class="ours-row">
-              <td>RIFT (ours)</td>
-              <td class="best">1.36</td>
-              <td class="best">87.77</td>
-              <td class="best">38.17</td>
-              <td class="best">52.57</td>
-              <td class="best">2.79</td>
-              <td class="best">89.39</td>
-              <td class="best">51.67</td>
-              <td class="best">2.58</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3 style="margin-top:0;">Per-Stage Latency &amp; Peak VRAM (NVIDIA H20, 8-Frame 504&times;280 Window)</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Pipeline Stage</th>
-              <th>Median Latency (ms)</th>
-              <th>Mean Latency (ms)</th>
-              <th>Peak VRAM (MB)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>DA3 Feed-Forward Backbone</td><td>207.0</td><td>208.1</td><td>3,591</td></tr>
-            <tr><td>Measurability Gate (MG)</td><td>15.7</td><td>15.8</td><td>3,066</td></tr>
-            <tr><td>Pose-Anchored Alignment (PA+)</td><td>6,091.8</td><td>6,204.2</td><td>&mdash;</td></tr>
-            <tr><td>Acoustic-Visual Scale Prior (ASC)</td><td>835.2</td><td>857.5</td><td>&mdash;</td></tr>
-            <tr><td>Point Cloud Mapping</td><td>13.3</td><td>13.4</td><td>3,591</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <h3 style="margin: 34px 0 6px;">Key Experimental Figures</h3>
-    <p style="color:var(--muted); margin:0 0 12px; font-size:0.92rem;">Click any figure to inspect in full resolution.</p>
-    <div class="fig-grid">
-      <div class="fig-card" onclick="openLightbox('assets/figs/fig_pointcloud_comparison.png')">
-        <img src="assets/figs/fig_pointcloud_comparison.png" alt="Simulation 3D Comparison" />
-        <div class="fig-cap"><strong>Simulation 3D Reconstruction</strong>Comparison against DA3, VGGT, VGGT-&Omega;, MapAnything, Wat3R, and CUT3R.</div>
-      </div>
-      <div class="fig-card" onclick="openLightbox('assets/figs/fig_mg_example.png')">
-        <img src="assets/figs/fig_mg_example.png" alt="Measurability Gate" />
-        <div class="fig-cap"><strong>Measurability Gate (MG)</strong>Filters water-column backscatter and edge floaters before point-cloud fusion.</div>
-      </div>
-      <div class="fig-card" onclick="openLightbox('assets/figs/fig_vsp_lockbox.png')">
-        <img src="assets/figs/fig_vsp_lockbox.png" alt="Acoustic-Visual Scale Prior" />
-        <div class="fig-cap"><strong>Acoustic-Visual Scale Prior</strong>Scale consistency across underwater turbidity and visibility regimes.</div>
-      </div>
-      <div class="fig-card" onclick="openLightbox('assets/figs/fig_real_gtview.png')">
-        <img src="assets/figs/fig_real_gtview.png" alt="Physical Pool GT Verification" />
-        <div class="fig-cap"><strong>Physical Pool Camera-Registered Verification</strong>Real frames vs. aligned ground-truth scan and RIFT reconstruction.</div>
-      </div>
-      <div class="fig-card" onclick="openLightbox('assets/figs/fig_real_pointclouds.png')">
-        <img src="assets/figs/fig_real_pointclouds.png" alt="Physical Pool Point Clouds" />
-        <div class="fig-cap"><strong>Physical Pool 3D Reconstruction</strong>Zero-shot metric reconstruction vs. baseline feed-forward models.</div>
-      </div>
-      <div class="fig-card" onclick="openLightbox('assets/figs/fig_real_mg_vis.png')">
-        <img src="assets/figs/fig_real_mg_vis.png" alt="Real MG Visualization" />
-        <div class="fig-cap"><strong>Real-World Measurability Masks</strong>Water-column suppression on real underwater pool frames.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="citation">
-  <div class="container">
-    <h2 class="sec-title">Citation</h2>
-    <p class="sec-lead">If you find RIFT useful in your research, please cite:</p>
-    <div style="position:relative;">
-      <button class="btn" id="btn-copy-bib" style="position:absolute; top:12px; right:12px; padding:6px 12px; font-size:0.8rem;">Copy</button>
-      <pre class="bibtex" id="bib-text">@article{rift2026,
-  title   = {RIFT: Metric Underwater 3D Reconstruction via Dual-Threshold Measurability Gating and Acoustic-Visual Scale Prior},
-  author  = {RIFT Authors},
-  journal = {IEEE Transactions on Instrumentation and Measurement (Under Review)},
-  year    = {2026},
-  url     = {https://github.com/chenz128/RIFT}
-}</pre>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    RIFT Project Page &middot; <a href="https://github.com/chenz128/RIFT" target="_blank" rel="noopener">github.com/chenz128/RIFT</a>
-  </div>
-</footer>
-
-<div id="lightbox" onclick="this.style.display='none'">
-  <img id="lightbox-img" src="" alt="Preview" />
+<section id="explorer" aria-labelledby="explorer-title"><div class="wide">
+<div class="ex-lead"><div><h2 id="explorer-title">Explore the reconstruction</h2><p>Drag the timeline to move the camera through the map. Drag the scene to rotate it, then scroll or pinch to zoom.</p></div><a class="cmp" href="compare.html">Compare layers by segment ↗</a></div>
+<div id="desk">
+<div class="pick" aria-label="Reconstruction method" role="group">
+<button data-method="rift" aria-pressed="true">RIFT (ours)</button><button data-method="da3">DA3</button><button data-method="vggt">VGGT</button><button data-method="omega">VGGT-Ω</button><button data-method="map">MapAnything</button><button data-method="wat">Wat3R</button><button data-method="cut">CUT3R</button></div>
+<div class="space" id="viewport">
+<canvas id="grid" aria-hidden="true"></canvas><canvas id="cloud" aria-hidden="true"></canvas><canvas id="route" tabindex="0" aria-label="Point cloud. Use arrow keys to rotate, plus and minus to zoom, and Home to reset the view."></canvas>
+<div id="views"><button data-view="orbit" aria-pressed="true">Oblique</button><button data-view="top">Top</button><button data-view="side">Side</button><button id="reset" title="Reset view" aria-label="Reset view">⟲</button></div>
+<div id="context"><span id="segname">Pool 1</span><span id="clock">74.90 s</span></div>
+<div id="info"><span class="keyline"></span><span id="pathkey">RIFT path</span><span id="gapkey"><i></i>Visual link</span></div>
+<div id="cam"><video id="inset" muted playsinline preload="none" width="768" height="432" aria-label="Onboard video synchronized to the trajectory"></video><span>ONBOARD</span></div>
+<div id="wait" role="status">Loading 3D data…</div>
 </div>
+<div id="bar">
+<button id="play" disabled title="Play or pause" aria-label="Play"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6 3L21 12L6 21Z"/></svg></button>
+<div class="timeline"><div id="bands"></div><input id="time" type="range" min="0" max="1407" step="1" value="1407" aria-label="Video time"></div>
+<select aria-label="Playback speed" id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+</div>
+<div class="options"><div id="chapters" role="group" aria-label="Jump to a segment"></div>
+<div class="selopts"><label><input type="checkbox" id="grow" checked> Build over time</label><label><input type="checkbox" id="color"> Camera colors</label><label><input type="checkbox" id="camera" checked> Video</label></div>
+</div>
+</div>
+<div class="ex-note"><p id="methodnote"></p><details><summary>How the seven segments are joined</summary>
+<p>The recording spans 28.00–74.90 s. RIFT uses the joint gate, PA+, three model-derived ranges and multiview pruning for this replay. Each segment retains its estimated scale and internal camera motion. Matched features and depth from the two boundary views determine a rigid transform between segments. The six links use visual tracking and pose interpolation over intervals of up to three frames.</p>
+<p>The 1,408 frames include 540 original segment frames, 287 tracked transition frames and 581 interpolated transition frames. No points are added during transitions. The largest forward–backward registration discrepancy is 6.9 cm, between S6 and S7. The wireframe shows camera orientation, and the small circles mark segment starts.</p>
+<p>For display, the same rigid transforms place the six comparison methods in the assembled view. Their paths stop at segment boundaries. The <a href="compare.html">segment viewer</a> retains the original registration to the pool reference. Reported scores use those separate evaluations. The replay shows offline results at video speed.</p>
+</details></div>
+</div></section>
+<section id="method" class="rift-paper" aria-labelledby="rp-method-title">
+<div class="rp-inner">
+<h2 id="rp-method-title">Method</h2>
+<p class="rp-intro">RIFT reconstructs underwater scenes at metric scale from monocular video and three acoustic ranges. The gate selects visible surfaces, parallax constrains camera motion, and the acoustic beams resolve scale.</p>
+<figure class="rp-figure rp-lead">
+<a class="rp-enlarge" href="figures/fig01.png" data-figure="1" aria-label="Enlarge Figure 1. RIFT architecture">
+<img width="1440" height="598" loading="lazy" decoding="async" src="figures/fig01_sm.webp" alt="A frozen visual backbone feeds the measurability gate, parallax anchoring and acoustic set calibration. The outputs form a metric 3-D map.">
+</a>
+<figcaption><span><span class="rp-number">Fig. 1</span>RIFT architecture</span>
+<a class="rp-open" data-figure="1" href="figures/fig01.png" aria-label="Open Figure 1 at full resolution"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m-6 0 6-6M10 20H4v-6m6 0-6 6"/></svg><span>Expand</span></a>
+</figcaption></figure>
+<div class="rp-gallery">
+<h3>Figure gallery</h3>
+<div class="rp-controls" data-tabs="fig"><div role="tablist" aria-label="Figure groups" class="rp-tabs">
+<button type="button" role="tab" id="rp-fig-t0" aria-controls="rp-fig-p0" aria-selected="true" tabindex="0">Pool reconstructions</button>
+<button type="button" role="tab" id="rp-fig-t1" aria-controls="rp-fig-p1" aria-selected="false" tabindex="-1">Robot and data</button>
+<button type="button" role="tab" id="rp-fig-t2" aria-controls="rp-fig-p2" aria-selected="false" tabindex="-1">Camera motion</button>
+<button type="button" role="tab" id="rp-fig-t3" aria-controls="rp-fig-p3" aria-selected="false" tabindex="-1">Acoustic scale</button>
+</div></div>
+<div class="rp-panel rp-pair" id="rp-fig-p0" aria-labelledby="rp-fig-t0" role="tabpanel">
+<figure class="rp-figure">
+<a class="rp-enlarge" href="figures/fig07.png" data-figure="7" aria-label="Enlarge Figure 7. Matched camera views">
+<img width="1440" height="636" loading="lazy" decoding="async" src="figures/fig07_sm.webp" alt="Pool images at 32.0, 33.7 and 46.5 seconds alongside the registered model, reference depth and RIFT reconstruction.">
+</a>
+<figcaption><span><span class="rp-number">Fig. 7</span>Matched camera views</span>
+<a class="rp-open" data-figure="7" href="figures/fig07.png" aria-label="Open Figure 7 at full resolution"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m-6 0 6-6M10 20H4v-6m6 0-6 6"/></svg><span>Expand</span></a>
+</figcaption></figure>
+<figure class="rp-figure">
+<a class="rp-enlarge" href="figures/fig08.png" data-figure="8" aria-label="Enlarge Figure 8. Reconstruction errors">
+<img width="1440" height="456" loading="lazy" decoding="async" src="figures/fig08_sm.webp" alt="Red marks points farther than 10 cm from the scanned pool surface in segments 1 and 3.">
+</a>
+<figcaption><span><span class="rp-number">Fig. 8</span>Reconstruction errors</span>
+<a class="rp-open" data-figure="8" href="figures/fig08.png" aria-label="Open Figure 8 at full resolution"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m-6 0 6-6M10 20H4v-6m6 0-6 6"/></svg><span>Expand</span></a>
+</figcaption></figure>
+</div>
+<div class="rp-panel rp-pair" id="rp-fig-p1" aria-labelledby="rp-fig-t1" role="tabpanel">
+<figure class="rp-figure">
+<a class="rp-enlarge" href="figures/fig03.png" data-figure="3" aria-label="Enlarge Figure 3. Robot and digital twin">
+<img width="1440" height="520" loading="lazy" decoding="async" src="figures/fig03_sm.webp" alt="A tracked robot in the pool, the drained pool and its LiDAR mesh, and simulated images with varying turbidity and particle density.">
+</a>
+<figcaption><span><span class="rp-number">Fig. 3</span>Robot and digital twin</span>
+<a class="rp-open" data-figure="3" href="figures/fig03.png" aria-label="Open Figure 3 at full resolution"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m-6 0 6-6M10 20H4v-6m6 0-6 6"/></svg><span>Expand</span></a>
+</figcaption></figure>
+<figure class="rp-figure">
+<a class="rp-enlarge" href="figures/fig04.png" data-figure="4" aria-label="Enlarge Figure 4. Surface selection">
+<img width="1440" height="610" loading="lazy" decoding="async" src="figures/fig04_sm.webp" alt="Simulation and pool masks compare the RIFT gate with alternative ways to reject water while preserving surfaces.">
+</a>
+<figcaption><span><span class="rp-number">Fig. 4</span>Surface selection</span>
+<a class="rp-open" data-figure="4" href="figures/fig04.png" aria-label="Open Figure 4 at full resolution"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m-6 0 6-6M10 20H4v-6m6 0-6 6"/></svg><span>Expand</span></a>
+</figcaption></figure>
+</div>
+<div class="rp-panel rp-pair" id="rp-fig-p2" aria-labelledby="rp-fig-t2" role="tabpanel">
+<figure class="rp-figure">
+<a class="rp-enlarge" href="figures/fig05.png" data-figure="5" aria-label="Enlarge Figure 5. Short and long camera paths">
+<img width="1440" height="323" loading="lazy" decoding="async" src="figures/fig05_sm.webp" alt="Reference and estimated paths for eight-frame windows and full trajectories. The labels report errors in centimeters.">
+</a>
+<figcaption><span><span class="rp-number">Fig. 5</span>Short and long camera paths</span>
+<a class="rp-open" data-figure="5" href="figures/fig05.png" aria-label="Open Figure 5 at full resolution"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m-6 0 6-6M10 20H4v-6m6 0-6 6"/></svg><span>Expand</span></a>
+</figcaption></figure>
+<figure class="rp-figure">
+<a class="rp-enlarge" href="figures/fig06.png" data-figure="6" aria-label="Enlarge Figure 6. Three simulated pool runs">
+<img width="1440" height="414" loading="lazy" decoding="async" src="figures/fig06_sm.webp" alt="Reference and RIFT paths over height-colored point clouds for Pool 1 trajectories 04, 03 and 01.">
+</a>
+<figcaption><span><span class="rp-number">Fig. 6</span>Three simulated pool runs</span>
+<a class="rp-open" data-figure="6" href="figures/fig06.png" aria-label="Open Figure 6 at full resolution"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m-6 0 6-6M10 20H4v-6m6 0-6 6"/></svg><span>Expand</span></a>
+</figcaption></figure>
+</div>
+<div class="rp-panel rp-pair" id="rp-fig-p3" aria-labelledby="rp-fig-t3" role="tabpanel">
+<figure class="rp-figure">
+<a class="rp-enlarge" href="figures/fig02.png" data-figure="2" aria-label="Enlarge Figure 2. Acoustic set calibration">
+<img width="1440" height="422" loading="lazy" decoding="async" src="figures/fig02_sm.webp" alt="Changing the scale moves a camera ray into or out of the acoustic beam. Echo costs reveal one or two plausible scales.">
+</a>
+<figcaption><span><span class="rp-number">Fig. 2</span>Acoustic set calibration</span>
+<a class="rp-open" data-figure="2" href="figures/fig02.png" aria-label="Open Figure 2 at full resolution"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m-6 0 6-6M10 20H4v-6m6 0-6 6"/></svg><span>Expand</span></a>
+</figcaption></figure>
+<figure class="rp-figure">
+<a class="rp-enlarge" href="figures/fig09.png" data-figure="9" aria-label="Enlarge Figure 9. Three-beam scale recovery">
+<img width="1440" height="553" loading="lazy" decoding="async" src="figures/fig09_sm.webp" alt="Model-derived beam footprints, the matching camera view at 33.7 seconds and scale discrepancies across seven pool segments.">
+</a>
+<figcaption><span><span class="rp-number">Fig. 9</span>Three-beam scale recovery</span>
+<a class="rp-open" data-figure="9" href="figures/fig09.png" aria-label="Open Figure 9 at full resolution"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m-6 0 6-6M10 20H4v-6m6 0-6 6"/></svg><span>Expand</span></a>
+</figcaption></figure>
+</div>
+</div>
+</div>
+<dialog id="rp-zoom" aria-labelledby="rp-zoom-title">
+<div class="rp-zoom-top">
+<strong id="rp-zoom-title">Figure</strong>
+<div class="rp-zoom-actions">
+<button type="button" data-zoom-size aria-pressed="false">100%</button>
+<a href="#" data-zoom-file target="_blank" rel="noopener">PNG</a>
+<button type="button" data-zoom-close aria-label="Close image" autofocus><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+</div></div>
+<div class="rp-zoom-image" tabindex="0" aria-label="Full figure"><img alt=""></div>
+<p class="rp-zoom-caption"></p>
+</dialog>
+</section>
+<section id="results" class="rift-paper" aria-labelledby="rp-results-title">
+<div class="rp-inner">
+<h2 id="rp-results-title">Results</h2>
+<div class="rp-controls" data-tabs="tab"><div role="tablist" aria-label="Benchmark tables" class="rp-tabs">
+<button type="button" role="tab" id="rp-tab-t0" aria-controls="rp-tab-p0" aria-selected="true" tabindex="0">Turbid windows</button>
+<button type="button" role="tab" id="rp-tab-t1" aria-controls="rp-tab-p1" aria-selected="false" tabindex="-1">Held-out paths</button>
+<button type="button" role="tab" id="rp-tab-t2" aria-controls="rp-tab-p2" aria-selected="false" tabindex="-1">Ablation</button>
+<button type="button" role="tab" id="rp-tab-t3" aria-controls="rp-tab-p3" aria-selected="false" tabindex="-1">Scale estimation</button>
+<button type="button" role="tab" id="rp-tab-t4" aria-controls="rp-tab-p4" aria-selected="false" tabindex="-1">Range sensitivity</button>
+<button type="button" role="tab" id="rp-tab-t5" aria-controls="rp-tab-p5" aria-selected="false" tabindex="-1">Pool video</button>
+<button type="button" role="tab" id="rp-tab-t6" aria-controls="rp-tab-p6" aria-selected="false" tabindex="-1">Runtime</button>
+</div></div>
+<div class="rp-panel rp-table-panel" id="rp-tab-p0" aria-labelledby="rp-tab-t0" role="tabpanel">
+<p class="rp-finding">Across 54 turbid windows, RIFT reached 57.20% F₁ and 0.43 cm absolute trajectory error.</p>
+<div class="rp-scroll" tabindex="0" role="region" aria-label="Turbid windows"><table class="rift-data">
+<caption><span>Table I. Metric reconstruction on 54 turbid development windows. AUC, P, R, and F₁ are percentages. ATE and CD are in centimeters.</span></caption>
+<colgroup span="1"></colgroup><colgroup span="2"></colgroup><colgroup span="1"></colgroup><colgroup span="4"></colgroup>
+<thead>
+<tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="2">Camera motion</th><th scope="colgroup" colspan="1">Scale</th><th scope="colgroup" colspan="4">Map reconstruction</th></tr>
+<tr><th scope="col">AUC ↑</th><th scope="col">ATE ↓</th><th scope="col">e<sub>α</sub> ↓</th><th scope="col">P ↑</th><th scope="col">R ↑</th><th scope="col">F₁ ↑</th><th scope="col">CD ↓</th></tr></thead>
+<tbody>
+<tr><th scope="row">DA3</th><td>72.43</td><td>0.96</td><td>84.58</td><td>4.17</td><td>4.67</td><td>4.20</td><td>52.25</td></tr>
+<tr><th scope="row">VGGT</th><td>81.74</td><td>0.83</td><td><u>42.52</u></td><td>6.61</td><td>11.17</td><td>7.46</td><td><u>37.25</u></td></tr>
+<tr><th scope="row">VGGT-Ω</th><td><u>83.34</u></td><td><u>0.75</u></td><td>51.81</td><td><u>9.09</u></td><td><u>11.74</u></td><td><u>9.95</u></td><td>39.11</td></tr>
+<tr><th scope="row">MapAnything</th><td>70.81</td><td>1.40</td><td>189.70</td><td>0.02</td><td>0.09</td><td>0.03</td><td>437.09</td></tr>
+<tr><th scope="row">Wat3R</th><td>81.32</td><td>0.96</td><td>76.09</td><td>2.64</td><td>1.72</td><td>1.87</td><td>57.71</td></tr>
+<tr><th scope="row">CUT3R</th><td>70.30</td><td>1.39</td><td>101.78</td><td>1.89</td><td>6.03</td><td>2.63</td><td>170.40</td></tr>
+<tr class="ours"><th scope="row">RIFT (ours)</th><td><strong>92.94</strong></td><td><strong>0.43</strong></td><td><strong>7.60</strong></td><td><strong>55.06</strong></td><td><strong>61.48</strong></td><td><strong>57.20</strong></td><td><strong>12.15</strong></td></tr>
+</tbody></table></div>
+<p class="rp-rank"><strong>Best</strong> &nbsp; <u>Second best</u> &nbsp; · &nbsp; ↑ Higher is better &nbsp; ↓ Lower is better</p>
+</div>
+<div class="rp-panel rp-table-panel" id="rp-tab-p1" aria-labelledby="rp-tab-t1" role="tabpanel">
+<p class="rp-finding">RIFT improved F₁ on all six held-out trajectories. Across 393 successful windows, mean trajectory error rose from 1.31 to 1.61 cm.</p>
+<div class="rp-scroll" tabindex="0" role="region" aria-label="Held-out paths"><table class="rift-data">
+<caption><span>Table II. Paired results on six held-out trajectories. Support counts successful windows out of all attempts. Rankings compare the two methods within each row.</span></caption>
+<colgroup span="1"></colgroup><colgroup span="1"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+<thead>
+<tr><th scope="col" rowspan="2">Trajectory</th><th scope="col" rowspan="2">Support</th><th scope="colgroup" colspan="2">F₁ at 5 cm (%) ↑</th><th scope="colgroup" colspan="2">ATE (cm) ↓</th></tr>
+<tr><th scope="col">DA3</th><th scope="col">RIFT (ours)</th><th scope="col">DA3</th><th scope="col">RIFT (ours)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Tank 03</th><td>58/66</td><td><u>0.92</u></td><td><strong>29.33</strong></td><td><u>1.70</u></td><td><strong>1.61</strong></td></tr>
+<tr><th scope="row">Tank 04</th><td>68/84</td><td><u>0.97</u></td><td><strong>29.37</strong></td><td><strong>1.58</strong></td><td><u>2.95</u></td></tr>
+<tr><th scope="row">Tank 05</th><td>79/90</td><td><u>9.57</u></td><td><strong>35.09</strong></td><td><strong>2.02</strong></td><td><u>3.17</u></td></tr>
+<tr><th scope="row">Pool 2, 03</th><td>56/56</td><td><u>0.74</u></td><td><strong>46.08</strong></td><td><strong>0.42</strong></td><td><u>0.45</u></td></tr>
+<tr><th scope="row">Pool 2, 04</th><td>62/62</td><td><u>0.89</u></td><td><strong>49.45</strong></td><td><u>0.35</u></td><td><strong>0.30</strong></td></tr>
+<tr><th scope="row">Pool 2, 05</th><td>70/76</td><td><u>11.99</u></td><td><strong>51.02</strong></td><td><u>1.48</u></td><td><strong>0.66</strong></td></tr>
+<tr><th scope="row">Pooled</th><td>393/434</td><td><u>4.61</u></td><td><strong>39.92</strong></td><td><strong>1.31</strong></td><td><u>1.61</u></td></tr>
+</tbody></table></div>
+<p class="rp-rank"><strong>Best</strong> &nbsp; <u>Second best</u> &nbsp; · &nbsp; ↑ Higher is better &nbsp; ↓ Lower is better</p>
+</div>
+<div class="rp-panel rp-table-panel" id="rp-tab-p2" aria-labelledby="rp-tab-t2" role="tabpanel">
+<p class="rp-finding">The gate reduced the water-write rate from 25.6% to 1.8%. Combining all three components produced the highest metric F₁.</p>
+<div class="rp-scroll" tabindex="0" role="region" aria-label="Ablation"><table class="rift-data">
+<caption><span>Table III. RIFT ablation with fixed DA3 predictions. Full RIFT uses MG, PA, and ASC. Water denotes the raw water-write rate. F₁<sup>ref</sup> uses reference scale. All scores except e<sub>α</sub> are percentages.</span></caption>
+<thead>
+<tr><th scope="col">Configuration</th><th scope="col">Water ↓</th><th scope="col">AUC ↑</th><th scope="col">e<sub>α</sub> ↓</th><th scope="col">F₁<sup>ref</sup> ↑</th><th scope="col">F₁ ↑</th></tr></thead>
+<tbody>
+<tr><th scope="row">Visual baseline</th><td><u>25.6</u></td><td><u>72.4</u></td><td>84.6</td><td>54.0</td><td>4.2</td></tr>
+<tr><th scope="row">MG only</th><td><strong>1.8</strong></td><td><u>72.4</u></td><td>84.6</td><td><strong>60.1</strong></td><td>5.2</td></tr>
+<tr><th scope="row">PA only</th><td><u>25.6</u></td><td><strong>92.9</strong></td><td>84.6</td><td>54.3</td><td>4.2</td></tr>
+<tr><th scope="row">ASC only</th><td><u>25.6</u></td><td><u>72.4</u></td><td><u>7.7</u></td><td>54.0</td><td>51.6</td></tr>
+<tr><th scope="row">MG + PA</th><td><strong>1.8</strong></td><td><strong>92.9</strong></td><td>84.6</td><td><u>60.0</u></td><td>5.2</td></tr>
+<tr><th scope="row">MG + ASC</th><td><strong>1.8</strong></td><td><u>72.4</u></td><td><u>7.7</u></td><td><strong>60.1</strong></td><td><u>56.3</u></td></tr>
+<tr><th scope="row">PA + ASC</th><td><u>25.6</u></td><td><strong>92.9</strong></td><td><strong>7.6</strong></td><td>54.3</td><td>52.8</td></tr>
+<tr class="ours"><th scope="row">RIFT (ours)</th><td><strong>1.8</strong></td><td><strong>92.9</strong></td><td><strong>7.6</strong></td><td><u>60.0</u></td><td><strong>57.2</strong></td></tr>
+</tbody></table></div>
+<p class="rp-rank"><strong>Best</strong> &nbsp; <u>Second best</u> &nbsp; · &nbsp; ↑ Higher is better &nbsp; ↓ Lower is better</p>
+</div>
+<div class="rp-panel rp-table-panel" id="rp-tab-p3" aria-labelledby="rp-tab-t3" role="tabpanel">
+<p class="rp-finding">With the visual inputs and ranges fixed, full acoustic set calibration reached 57.05% F₁ and a 12.19 cm Chamfer distance.</p>
+<div class="rp-scroll" tabindex="0" role="region" aria-label="Scale estimation"><table class="rift-data">
+<caption><span>Table IV. Scale estimation with identical three-beam ranges, DA3 depth, MG, and PA+ on 54 turbid windows. CD is in centimeters.</span></caption>
+<thead>
+<tr><th scope="col">Estimator</th><th scope="col">e<sub>α</sub> ↓</th><th scope="col">P ↑</th><th scope="col">R ↑</th><th scope="col">F₁ ↑</th><th scope="col">CD ↓</th></tr></thead>
+<tbody>
+<tr><th scope="row">Axis pixel</th><td>58.82</td><td>38.39</td><td>41.19</td><td>38.19</td><td>30.64</td></tr>
+<tr><th scope="row">Footprint median</th><td>60.11</td><td>37.98</td><td>40.53</td><td>37.64</td><td>31.09</td></tr>
+<tr><th scope="row">Cone percentile</th><td>23.09</td><td>49.41</td><td>53.32</td><td>50.52</td><td>42.26</td></tr>
+<tr><th scope="row">With intervals</th><td><u>19.36</u></td><td><u>53.48</u></td><td><u>59.36</u></td><td><u>54.91</u></td><td><u>15.56</u></td></tr>
+<tr><th scope="row">With silence</th><td>25.95</td><td>48.89</td><td>53.10</td><td>50.15</td><td>42.67</td></tr>
+<tr class="ours"><th scope="row">Full ASC (ours)</th><td><strong>7.60</strong></td><td><strong>54.81</strong></td><td><strong>61.52</strong></td><td><strong>57.05</strong></td><td><strong>12.19</strong></td></tr>
+</tbody></table></div>
+<p class="rp-rank"><strong>Best</strong> &nbsp; <u>Second best</u> &nbsp; · &nbsp; ↑ Higher is better &nbsp; ↓ Lower is better</p>
+</div>
+<div class="rp-panel rp-table-panel" id="rp-tab-p4" aria-labelledby="rp-tab-t4" role="tabpanel">
+<p class="rp-finding">The share of large scale errors rose from 1.85% with clean ranges to 5.33% under harsh noise and echo loss.</p>
+<div class="rp-scroll" tabindex="0" role="region" aria-label="Range sensitivity"><table class="rift-data">
+<caption><span>Table V. Range sensitivity of ASC (ours) with 512 draws per window. Lost counts trials with no echo. Mean and P95 summarize e<sub>α</sub>. Tail is the share above 100 log(1.3).</span></caption>
+<thead>
+<tr><th scope="col">Condition</th><th scope="col">Lost</th><th scope="col">Mean ↓</th><th scope="col">P95 ↓</th><th scope="col">Tail (%) ↓</th></tr></thead>
+<tbody>
+<tr><th scope="row">Clean</th><td>0</td><td>7.80</td><td>7.80</td><td>1.85</td></tr>
+<tr><th scope="row">Nominal</th><td>0</td><td>7.71</td><td>8.41</td><td>1.74</td></tr>
+<tr><th scope="row">Nominal with loss</th><td>6</td><td>9.33</td><td>14.82</td><td>4.22</td></tr>
+<tr><th scope="row">Harsh with loss</th><td>6</td><td>11.26</td><td>22.18</td><td>5.33</td></tr>
+<tr><th scope="row">Bias −2 cm</th><td>0</td><td>6.59</td><td>7.44</td><td>0.06</td></tr>
+<tr><th scope="row">Bias +2 cm</th><td>0</td><td>9.30</td><td>11.26</td><td>4.30</td></tr>
+</tbody></table></div>
+</div>
+<div class="rp-panel rp-table-panel" id="rp-tab-p5" aria-labelledby="rp-tab-t5" role="tabpanel">
+<p class="rp-finding">On seven pool segments, RIFT reached 55.47% fixed-scale F₁ and a mean scale discrepancy of 1.36% using ranges derived from the registered pool model.</p>
+<div class="rp-scroll" tabindex="0" role="region" aria-label="Pool video"><table class="rift-data">
+<caption><span>Table VI. Pool video with model-derived ranges. Means over seven segments (128 windows). Sim. and joint denote gate training on simulation alone and on simulated and real images, respectively. e<sub>s</sub>, P, R, and F₁ are percentages. D is in centimeters.</span></caption>
+<colgroup span="1"></colgroup><colgroup span="3"></colgroup><colgroup span="1"></colgroup><colgroup span="4"></colgroup><colgroup span="4"></colgroup>
+<thead>
+<tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="3">Configuration</th><th scope="col" rowspan="2">e<sub>s</sub> ↓</th><th scope="colgroup" colspan="4">Similarity registration</th><th scope="colgroup" colspan="4">Fixed scale</th></tr>
+<tr><th scope="col">MG</th><th scope="col">Scale</th><th scope="col">Prune</th><th scope="col">P ↑</th><th scope="col">R ↑</th><th scope="col">F₁ ↑</th><th scope="col">D ↓</th><th scope="col">P ↑</th><th scope="col">R ↑</th><th scope="col">F₁ ↑</th><th scope="col">D ↓</th></tr></thead>
+<tbody>
+<tr><th scope="row">DA3</th><td>–</td><td>–</td><td>–</td><td>48.94</td><td>47.59</td><td>47.37</td><td>45.61</td><td>25.75</td><td>26.85</td><td><strong>58.84</strong></td><td>36.42</td><td>48.85</td></tr>
+<tr><th scope="row">VGGT</th><td>–</td><td>–</td><td>–</td><td>40.34</td><td>51.46</td><td><u>51.34</u></td><td>50.42</td><td>70.12</td><td>55.49</td><td>50.24</td><td>51.48</td><td>39.52</td></tr>
+<tr><th scope="row">VGGT-Ω</th><td>–</td><td>–</td><td>–</td><td>46.26</td><td>53.05</td><td><strong>53.90</strong></td><td>52.54</td><td>28.38</td><td>33.93</td><td><u>51.01</u></td><td>40.58</td><td>77.89</td></tr>
+<tr><th scope="row">MapAnything</th><td>–</td><td>–</td><td>–</td><td>87.67</td><td>45.10</td><td>43.87</td><td>43.35</td><td>24.61</td><td>3.12</td><td>13.49</td><td>4.78</td><td>570.08</td></tr>
+<tr><th scope="row">Wat3R</th><td>–</td><td>–</td><td>–</td><td>36.09</td><td>50.45</td><td>50.93</td><td>50.01</td><td>29.21</td><td>52.01</td><td>32.50</td><td>39.65</td><td>22.22</td></tr>
+<tr><th scope="row">CUT3R</th><td>–</td><td>–</td><td>–</td><td>80.64</td><td>44.60</td><td>26.91</td><td>32.62</td><td>13.34</td><td>5.45</td><td>23.02</td><td>8.70</td><td>152.71</td></tr>
+<tr class="ours"><th scope="row">RIFT (ours)</th><td>Sim.</td><td>ASC</td><td>–</td><td><strong>1.36</strong></td><td>81.45</td><td>44.29</td><td><strong>56.55</strong></td><td>6.07</td><td>82.22</td><td>42.79</td><td><strong>55.47</strong></td><td>5.88</td></tr>
+<tr><th scope="row">RIFT variant (ours)</th><td>Sim.</td><td>VSP</td><td>–</td><td><u>8.45</u></td><td>83.91</td><td>42.61</td><td><u>55.92</u></td><td>5.36</td><td>85.38</td><td>42.10</td><td><u>55.31</u></td><td>5.17</td></tr>
+<tr><th scope="row">RIFT variant (ours)</th><td>Joint</td><td>ASC</td><td>–</td><td><strong>1.36</strong></td><td>85.27</td><td>40.86</td><td>54.57</td><td>3.31</td><td>86.58</td><td>39.05</td><td>53.23</td><td>3.11</td></tr>
+<tr><th scope="row">RIFT variant (ours)</th><td>Joint</td><td>VSP</td><td>✓</td><td><u>8.45</u></td><td><strong>89.99</strong></td><td>37.07</td><td>52.03</td><td><strong>2.60</strong></td><td><strong>92.30</strong></td><td>37.06</td><td>52.04</td><td><strong>2.36</strong></td></tr>
+<tr><th scope="row">RIFT variant (ours)</th><td>Joint</td><td>ASC</td><td>✓</td><td><strong>1.36</strong></td><td><u>87.77</u></td><td>38.17</td><td>52.57</td><td><u>2.79</u></td><td><u>89.39</u></td><td>36.84</td><td>51.67</td><td><u>2.58</u></td></tr>
+</tbody></table></div>
+<p class="rp-rank"><strong>Best</strong> &nbsp; <u>Second best</u> &nbsp; · &nbsp; ↑ Higher is better &nbsp; ↓ Lower is better</p>
+</div>
+<div class="rp-panel rp-table-panel" id="rp-tab-p6" aria-labelledby="rp-tab-t6" role="tabpanel">
+<p class="rp-finding">Median gate time was 15.7 ms per eight-frame window. CPU pose refinement took the most time.</p>
+<div class="rp-scroll" tabindex="0" role="region" aria-label="Runtime"><table class="rift-data">
+<caption><span>Table VII. Gate accuracy and incremental time on pool video.</span></caption>
+<thead>
+<tr><th scope="col">Gate</th><th scope="col">Params (M) ↓</th><th scope="col">Water (%) ↓</th><th scope="col">Time (ms) ↓</th></tr></thead>
+<tbody>
+<tr class="ours"><th scope="row">MG, sim. (ours)</th><td><strong>1.3</strong></td><td>43.0</td><td><u>12.7</u></td></tr>
+<tr class="ours"><th scope="row">MG, joint (ours)</th><td><strong>1.3</strong></td><td><u>3.4</u></td><td><u>12.7</u></td></tr>
+<tr><th scope="row">RGB U-Net</th><td><u>1.9</u></td><td>4.8</td><td><strong>12.2</strong></td></tr>
+<tr><th scope="row">DINOv2-L, joint</th><td>305.4</td><td><strong>2.3</strong></td><td>54.2</td></tr>
+</tbody></table></div>
+<div class="rp-scroll" tabindex="0" role="region" aria-label="Stage timings"><table class="rift-data">
+<caption><span>Table VII (continued). Median and mean runtimes for each RIFT stage are measured over ten eight-frame windows on an H20 GPU and host CPU.</span></caption>
+<thead>
+<tr><th scope="col">Stage</th><th scope="col">Device</th><th scope="col">Median (ms)</th><th scope="col">Mean (ms)</th></tr></thead>
+<tbody>
+<tr><th scope="row">DA3</th><td>GPU</td><td>207.0</td><td>207.4</td></tr>
+<tr><th scope="row">MG</th><td>GPU</td><td>15.7</td><td>16.2</td></tr>
+<tr><th scope="row">PA+</th><td>CPU</td><td>6091.8</td><td>15516.8</td></tr>
+<tr><th scope="row">ASC</th><td>CPU</td><td>835.2</td><td>882.6</td></tr>
+<tr><th scope="row">Voxel assembly</th><td>CPU</td><td>13.3</td><td>14.8</td></tr>
+</tbody></table></div>
+<p class="rp-rank"><strong>Best</strong> &nbsp; <u>Second best</u> &nbsp; · &nbsp; ↑ Higher is better &nbsp; ↓ Lower is better</p>
+</div>
+</div>
+</section>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script>
-function openLightbox(src) {
-  document.getElementById('lightbox-img').src = src;
-  document.getElementById('lightbox').style.display = 'flex';
-}
-
-document.getElementById('btn-copy-bib').addEventListener('click', () => {
-  const txt = document.getElementById('bib-text').innerText;
-  navigator.clipboard.writeText(txt).then(() => {
-    const b = document.getElementById('btn-copy-bib');
-    b.innerText = 'Copied!';
-    setTimeout(() => b.innerText = 'Copy', 1500);
-  });
-});
-
-// ---- Interactive 3D Explorer ----
-const METHOD_META = [
-  { key: 'gt',          label: 'Physical Scan GT', color: '#94a3b8', defaultOn: true },
-  { key: 'RIFT_ours',   label: 'RIFT (ours)',      color: '#00d2ff', defaultOn: true },
-  { key: 'DA3',         label: 'DA3',              color: '#f97316', defaultOn: false },
-  { key: 'VGGT',        label: 'VGGT',             color: '#a855f7', defaultOn: false },
-  { key: 'VGGT_Omega',  label: 'VGGT-Ω',           color: '#ec4899', defaultOn: false },
-  { key: 'MapAnything', label: 'MapAnything',      color: '#22c55e', defaultOn: false },
-  { key: 'Wat3R_Ren',   label: 'Wat3R',            color: '#eab308', defaultOn: false },
-  { key: 'CUT3R',       label: 'CUT3R',            color: '#ef4444', defaultOn: false },
-];
-
-const BEAM_COLORS = [0xef4444, 0x22c55e, 0x3b82f6];
-const BEAM_CSS = ['#ef4444', '#22c55e', '#3b82f6'];
-
-const state = {
-  seg: 'mseg1',
-  viewerData: null,
-  framesData: null,
-  rigData: null,
-  frameIdx: 0,
-  playing: false,
-  speed: 1,
-  lastTick: 0,
-  showFrustum: true,
-  followCam: false,
-  ptSize: 2.5,
-  visible: {},
-  cloudObjects: {},
-  pathObjects: {},
-  sceneCenter: new THREE.Vector3(0, 0, 0),
-  sceneRadius: 3.0,
-};
-METHOD_META.forEach(m => state.visible[m.key] = m.defaultOn);
-
-const container = document.getElementById('three-canvas');
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0b1120);
-
-const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.05, 200);
-camera.up.set(0, 0, 1);
-camera.position.set(4, -4, 3);
-
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setSize(container.clientWidth, container.clientHeight);
-container.appendChild(renderer.domElement);
-
-const controls = new THREE.OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true;
-controls.dampingFactor = 0.08;
-
-const grid = new THREE.GridHelper(12, 24, 0x334155, 0x1e293b);
-grid.rotation.x = Math.PI / 2;
-scene.add(grid);
-
-const cloudGroup = new THREE.Group();
-scene.add(cloudGroup);
-
-const rigGroup = new THREE.Group();
-scene.add(rigGroup);
-
-function buildFrustumMesh() {
-  const g = new THREE.Group();
-  const w = 0.22, h = 0.12, d = 0.30;
-  const pts = [
-    new THREE.Vector3(0, 0, 0),
-    new THREE.Vector3(-w, -h, d),
-    new THREE.Vector3( w, -h, d),
-    new THREE.Vector3( w,  h, d),
-    new THREE.Vector3(-w,  h, d),
-  ];
-  const edges = [[0,1],[0,2],[0,3],[0,4],[1,2],[2,3],[3,4],[4,1]];
-  const verts = [];
-  edges.forEach(([a,b]) => {
-    verts.push(pts[a].x, pts[a].y, pts[a].z, pts[b].x, pts[b].y, pts[b].z);
-  });
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
-  const mat = new THREE.LineBasicMaterial({ color: 0x38bdf8, linewidth: 2 });
-  g.add(new THREE.LineSegments(geo, mat));
-
-  const sph = new THREE.Mesh(
-    new THREE.SphereGeometry(0.045, 12, 12),
-    new THREE.MeshBasicMaterial({ color: 0xfacc15 })
-  );
-  g.add(sph);
-  return g;
-}
-rigGroup.add(buildFrustumMesh());
-
-const beamCones = BEAM_COLORS.map((col) => {
-  const geom = new THREE.ConeGeometry(1, 1, 20, 1, true);
-  geom.translate(0, -0.5, 0);
-  geom.rotateX(-Math.PI / 2);
-  const mat = new THREE.MeshBasicMaterial({
-    color: col,
-    transparent: true,
-    opacity: 0.26,
-    side: THREE.DoubleSide,
-    depthWrite: false,
-  });
-  const mesh = new THREE.Mesh(geom, mat);
-  rigGroup.add(mesh);
-  return mesh;
-});
-
-function b64ToFloat32(b64) {
-  const bin = atob(b64);
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new Float32Array(bytes.buffer);
-}
-function b64ToUint8(b64) {
-  const bin = atob(b64);
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return bytes;
-}
-
-function renderMethodToggles() {
-  const list = document.getElementById('method-list');
-  list.innerHTML = '';
-  METHOD_META.forEach(m => {
-    const label = document.createElement('label');
-    label.className = 'method-item';
-    const cb = document.createElement('input');
-    cb.type = 'checkbox';
-    cb.checked = !!state.visible[m.key];
-    cb.addEventListener('change', () => {
-      state.visible[m.key] = cb.checked;
-      if (state.cloudObjects[m.key]) state.cloudObjects[m.key].visible = cb.checked;
-      if (state.pathObjects[m.key]) state.pathObjects[m.key].visible = cb.checked;
-    });
-    const sw = document.createElement('span');
-    sw.className = 'swatch';
-    sw.style.background = m.color;
-    const txt = document.createElement('span');
-    txt.innerText = m.label;
-    label.append(cb, sw, txt);
-    list.appendChild(label);
-  });
-}
-
-function setCameraPreset(mode) {
-  state.followCam = (mode === 'follow');
-  document.querySelectorAll('[data-cam]').forEach(b => b.classList.toggle('active', b.dataset.cam === mode));
-  const c = state.sceneCenter;
-  const r = Math.max(2.0, state.sceneRadius);
-  if (mode === 'oblique') {
-    camera.position.set(c.x + r * 1.25, c.y - r * 1.25, c.z + r * 0.95);
-    controls.target.copy(c);
-  } else if (mode === 'top') {
-    camera.position.set(c.x, c.y - 0.01, c.z + r * 2.1);
-    controls.target.copy(c);
-  } else if (mode === 'side') {
-    camera.position.set(c.x + r * 2.0, c.y, c.z + r * 0.2);
-    controls.target.copy(c);
-  } else if (mode === 'follow') {
-    updateTimelineFrame(state.frameIdx);
-  }
-  controls.update();
-}
-
-async function loadSegment(seg) {
-  state.seg = seg;
-  state.playing = false;
-  document.getElementById('btn-play').innerHTML = '&#9654;';
-  document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.seg === seg));
-  const badge = document.getElementById('loading-badge');
-  badge.style.display = 'block';
-
-  try {
-    const reqs = [
-      fetch(`viewer_data/viewer_${seg}.json`).then(r => r.json()),
-      fetch(`viewer_data/frames_${seg}.json`).then(r => r.json()),
-    ];
-    if (!state.rigData) reqs.push(fetch('viewer_data/rig.json').then(r => r.json()));
-    const res = await Promise.all(reqs);
-    state.viewerData = res[0];
-    state.framesData = res[1];
-    if (res[2]) state.rigData = res[2];
-
-    while (cloudGroup.children.length > 0) {
-      const ch = cloudGroup.children.pop();
-      if (ch.geometry) ch.geometry.dispose();
-      if (ch.material) ch.material.dispose();
-    }
-    state.cloudObjects = {};
-    state.pathObjects = {};
-
-    const bbox = new THREE.Box3();
-    let totalPts = 0;
-
-    METHOD_META.forEach(m => {
-      const d = state.viewerData[m.key];
-      if (!d || !d.b64) return;
-      const pos = b64ToFloat32(d.b64);
-      const colRaw = b64ToUint8(d.b64c);
-      const col = new Float32Array(colRaw.length);
-      for (let i = 0; i < colRaw.length; i++) col[i] = colRaw[i] / 255.0;
-
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-      const mat = new THREE.PointsMaterial({ size: state.ptSize * 0.014, vertexColors: true });
-      const pts = new THREE.Points(geo, mat);
-      pts.visible = !!state.visible[m.key];
-      cloudGroup.add(pts);
-      state.cloudObjects[m.key] = pts;
-      totalPts += d.n;
-
-      if (m.key === 'RIFT_ours' || m.key === 'gt') {
-        geo.computeBoundingBox();
-        bbox.union(geo.boundingBox);
-      }
-
-      if (d.b64p && d.nc > 1) {
-        const pArr = b64ToFloat32(d.b64p);
-        const pGeo = new THREE.BufferGeometry();
-        pGeo.setAttribute('position', new THREE.BufferAttribute(pArr, 3));
-        const pMat = new THREE.LineBasicMaterial({ color: m.color });
-        const line = new THREE.Line(pGeo, pMat);
-        line.visible = !!state.visible[m.key];
-        cloudGroup.add(line);
-        state.pathObjects[m.key] = line;
-      }
-    });
-
-    if (!bbox.isEmpty()) {
-      bbox.getCenter(state.sceneCenter);
-      const sz = new THREE.Vector3();
-      bbox.getSize(sz);
-      state.sceneRadius = Math.max(1.5, sz.length() * 0.5);
-      grid.position.set(state.sceneCenter.x, state.sceneCenter.y, bbox.min.z - 0.05);
-    }
-
-    const slider = document.getElementById('timeline-slider');
-    slider.max = Math.max(0, state.framesData.t.length - 1);
-    slider.value = 0;
-    state.frameIdx = 0;
-
-    document.getElementById('hud-pts-info').innerText =
-      `${seg.toUpperCase()} · ${state.framesData.total_frames} frames · ${(totalPts/1000).toFixed(0)}k pts`;
-
-    setCameraPreset('oblique');
-    updateTimelineFrame(0);
-  } finally {
-    badge.style.display = 'none';
-  }
-}
-
-const frameCanvas = document.getElementById('frame-canvas');
-const fCtx = frameCanvas.getContext('2d');
-const imgObj = new Image();
-
-function updateTimelineFrame(idx) {
-  if (!state.framesData || !state.rigData) return;
-  const fd = state.framesData;
-  idx = Math.max(0, Math.min(fd.t.length - 1, idx));
-  state.frameIdx = idx;
-
-  const M = fd.poses_w[idx];
-  const mat4 = new THREE.Matrix4().set(
-    M[0][0], M[0][1], M[0][2], M[0][3],
-    M[1][0], M[1][1], M[1][2], M[1][3],
-    M[2][0], M[2][1], M[2][2], M[2][3],
-    M[3][0], M[3][1], M[3][2], M[3][3]
-  );
-  rigGroup.matrixAutoUpdate = false;
-  rigGroup.matrix.copy(mat4);
-  rigGroup.visible = state.showFrustum;
-
-  const sonar = fd.sonar[idx] || [null, null, null];
-  const tanHalf = Math.tan((state.rigData.half_angle_deg || 6.0) * Math.PI / 180.0);
-
-  beamCones.forEach((cone, bi) => {
-    const d = sonar[bi];
-    if (d == null || d <= 0.05) {
-      cone.visible = false;
-      return;
-    }
-    cone.visible = true;
-    const c = state.rigData.sensors[bi].center_m;
-    cone.position.set(c[0], c[1], c[2]);
-    const r = d * tanHalf;
-    cone.scale.set(r, r, d);
-  });
-
-  if (state.followCam) {
-    const camPos = new THREE.Vector3(0, -0.35, -0.9).applyMatrix4(mat4);
-    const camTgt = new THREE.Vector3(0, 0, 1.8).applyMatrix4(mat4);
-    camera.position.copy(camPos);
-    controls.target.copy(camTgt);
-    controls.update();
-  }
-
-  document.getElementById('tel-time').innerText = `t = ${fd.t[idx].toFixed(2)} s`;
-  document.getElementById('tel-pos').innerText = `xyz = (${M[0][3].toFixed(2)}, ${M[1][3].toFixed(2)}, ${M[2][3].toFixed(2)})`;
-  const sTxt = sonar.map(v => v == null ? '--' : v.toFixed(2) + 'm').join(' / ');
-  document.getElementById('tel-sonar').innerText = `Sonar L/C/R: ${sTxt}`;
-
-  const K = fd.K[idx];
-  const fx = K[0][0], fy = K[1][1], cx = K[0][2], cy = K[1][2];
-  imgObj.onload = () => {
-    fCtx.clearRect(0, 0, frameCanvas.width, frameCanvas.height);
-    fCtx.drawImage(imgObj, 0, 0, frameCanvas.width, frameCanvas.height);
-    for (let bi = 0; bi < 3; bi++) {
-      const d = sonar[bi];
-      if (d == null || d <= 0.1) continue;
-      const sc = state.rigData.sensors[bi].center_m;
-      const u = fx * (sc[0] / d) + cx;
-      const v = fy * (sc[1] / d) + cy;
-      const rx = fx * tanHalf;
-      const ry = fy * tanHalf;
-      fCtx.save();
-      fCtx.strokeStyle = BEAM_CSS[bi];
-      fCtx.fillStyle = BEAM_CSS[bi] + '33';
-      fCtx.lineWidth = 2;
-      fCtx.beginPath();
-      fCtx.ellipse(u, v, Math.max(4, rx), Math.max(4, ry), 0, 0, Math.PI * 2);
-      fCtx.fill();
-      fCtx.stroke();
-      fCtx.fillStyle = '#ffffff';
-      fCtx.font = 'bold 11px JetBrains Mono, monospace';
-      fCtx.fillText(`${d.toFixed(2)}m`, u - 16, v + 4);
-      fCtx.restore();
-    }
-  };
-  imgObj.src = 'data:image/jpeg;base64,' + fd.jpg[idx];
-}
-
-document.getElementById('seg-tabs').addEventListener('click', (e) => {
-  if (e.target.dataset.seg) loadSegment(e.target.dataset.seg);
-});
-document.querySelectorAll('[data-cam]').forEach(b => {
-  b.addEventListener('click', () => setCameraPreset(b.dataset.cam));
-});
-document.getElementById('btn-reset-cam').addEventListener('click', () => setCameraPreset('oblique'));
-document.getElementById('btn-toggle-frustum').addEventListener('click', (e) => {
-  state.showFrustum = !state.showFrustum;
-  rigGroup.visible = state.showFrustum;
-  e.target.innerText = `Frustum & Beams: ${state.showFrustum ? 'ON' : 'OFF'}`;
-});
-document.getElementById('pt-size').addEventListener('input', (e) => {
-  state.ptSize = parseFloat(e.target.value);
-  document.getElementById('pt-size-val').innerText = state.ptSize.toFixed(1);
-  Object.values(state.cloudObjects).forEach(pts => {
-    pts.material.size = state.ptSize * 0.014;
-  });
-});
-document.getElementById('timeline-slider').addEventListener('input', (e) => {
-  state.playing = false;
-  document.getElementById('btn-play').innerHTML = '&#9654;';
-  updateTimelineFrame(parseInt(e.target.value, 10));
-});
-document.getElementById('btn-play').addEventListener('click', () => {
-  state.playing = !state.playing;
-  document.getElementById('btn-play').innerHTML = state.playing ? '&#10074;&#10074;' : '&#9654;';
-  state.lastTick = performance.now();
-});
-document.getElementById('play-speed').addEventListener('change', (e) => {
-  state.speed = parseFloat(e.target.value);
-});
-
-window.addEventListener('resize', () => {
-  camera.aspect = container.clientWidth / container.clientHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(container.clientWidth, container.clientHeight);
-});
-
-function animate(now) {
-  requestAnimationFrame(animate);
-  if (state.playing && state.framesData) {
-    const interval = 120 / state.speed;
-    if (now - state.lastTick >= interval) {
-      state.lastTick = now;
-      const next = (state.frameIdx + 1) % state.framesData.t.length;
-      document.getElementById('timeline-slider').value = next;
-      updateTimelineFrame(next);
-    }
-  }
-  controls.update();
-  renderer.render(scene, camera);
-}
-
-renderMethodToggles();
-loadSegment('mseg1');
-animate(0);
-</script>
-</body>
-</html>
+</main><footer><div class="wide"><span>RIFT &nbsp; / &nbsp; Underwater robotics</span><a href="https://github.com/EthanZ-SJTU/RIFT">GitHub repository ↗</a><a href="#top">Back to top ↑</a></div></footer>
+</body></html>

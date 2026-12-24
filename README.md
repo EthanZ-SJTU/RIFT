@@ -1,11 +1,13 @@
-# RIFT: Acoustic Scale Calibration and Visual Measurability for Feed-Forward 3-D Mapping by Underwater Robots
+# RIFT: Feed-Forward Visual–Acoustic 3-D Mapping for Underwater Robots in Turbid Water
 
-[![Project Page](https://img.shields.io/badge/Project-Page-1f6feb)](https://EthanZ-SJTU.github.io/RIFT/)
+[![Project Page](https://img.shields.io/badge/Project-Page-1f6feb)](https://ethanz-sjtu.github.io/RIFT/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 <p align="center">
   <img src="assets/fig_method_overview.png" width="96%" alt="RIFT Architecture Overview">
 </p>
+
+[Watch the pool replay](https://ethanz-sjtu.github.io/RIFT/#video-abstract) · [Explore the 3-D map](https://ethanz-sjtu.github.io/RIFT/#explorer) · [Compare seven methods](https://ethanz-sjtu.github.io/RIFT/compare.html) · [View results](https://ethanz-sjtu.github.io/RIFT/#results)
 
 ## Overview
 
@@ -19,15 +21,16 @@ Feed-forward 3-D geometry models (e.g., Depth Anything 3, VGGT) predict dense de
 - **Parallax Anchoring (PA+):** Training-free SIFT + bidirectional sub-pixel KLT + token-verified epipolar translation & `SE(3)` overlap fusion at fixed rotations.
 - **Acoustic Set Calibration (ASC) + Bayes-VSP:** Set-valued 1st-percentile cone constraints from three single-beam sonars (`12°` cones) with depth-ramp intervals, silent-cone tie-breaking, and a closed-form self-calibrated visual scale prior for 0/1-beam dropout.
 
-## Key Results
+## Selected results
 
-| Benchmark | Metric | Baseline Best | **RIFT (ours)** |
-| :--- | :--- | :---: | :---: |
-| **Turbid Simulation (54 windows)** | Open-water writes $\downarrow$ | 3.6% (`VGGT-Ω`) | **1.1%*** / **1.8%** |
-| **Turbid Simulation (54 windows)** | Alignment-free $F_1$@5cm $\uparrow$ | 9.9% (`VGGT-Ω`) | **57.2%** |
-| **Held-Out Lockbox (434 windows, 6 traj.)** | Alignment-free $F_1$@5cm $\uparrow$ | 4.6% (`DA3`) | **39.9%** (`6/6` traj.) |
-| **Physical Test Pool (7 segments, 128 win.)** | Scale error $\|s-1\|$ $\downarrow$ | 36.1% (`Wat3R`) | **1.36%** |
-| **Physical Test Pool (7 segments, 128 win.)** | Metric precision $P$@5 / Surface Acc. | 55.5% / 22.2 cm | **89.4% / 2.58 cm** |
+| Evaluation | Metric | Comparison | RIFT (ours) |
+| --- | --- | --- | --- |
+| 54 turbid simulation windows | F₁ at 5 cm ↑ | 9.95% (VGGT-Ω) | **57.20%** |
+| 393 paired windows out of 434 attempts on six held-out trajectories | F₁ at 5 cm ↑ | 4.61% (DA3) | **39.92%** |
+| Same paired windows | ATE ↓ | **1.31 cm** (DA3) | 1.61 cm |
+| Pool video, seven segments and 128 windows | Mean scale discrepancy ↓ | 8.45% (visual prior) | **1.36%** (ASC) |
+
+Pool video uses ranges derived from the registered pool model. The [interactive replay](https://ethanz-sjtu.github.io/RIFT/#explorer) shows the joint-gate, PA+, ASC and pruning variant. It joins the seven segment reconstructions with rigid transforms estimated from matched images and depth. The map stays fixed during visual transitions. The video replays offline results. Quantitative comparisons use the independently evaluated segments.
 
 ## Repository Structure
 
@@ -60,13 +63,17 @@ cd RIFT
 pip install -r requirements.txt
 ```
 
+## Project page
+
+For a local preview, run `python -m http.server 8000 --directory docs` and open [the local page](http://localhost:8000/).
+
 ## Citation
 
 ```bibtex
-@article{rift2026,
-  title={RIFT: Acoustic Scale Calibration and Visual Measurability for Feed-Forward 3-D Mapping by Underwater Robots},
-  author={RIFT Authors},
-  journal={IEEE Transactions on Instrumentation and Measurement (Under Review)},
-  year={2026}
+@misc{rift2026,
+  title={RIFT: Feed-Forward Visual--Acoustic 3-D Mapping for Underwater Robots in Turbid Water},
+  author={{RIFT Authors}},
+  year={2026},
+  url={https://ethanz-sjtu.github.io/RIFT/}
 }
 ```
