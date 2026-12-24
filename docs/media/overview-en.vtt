@@ -57,14 +57,17 @@ For the pool study, a laser scan of the drained pool provided a geometric refere
 00:01:44.150 --> 00:01:50.500 line:78%
 After refilling, a tracked robot recorded video. The registered pool model supplied the three ranges for each view.
 
-00:01:51.350 --> 00:01:56.100 line:14%
+00:01:51.300 --> 00:01:56.000 line:14%
 This replay shows seven segments of real pool video at their original speed.
 
-00:01:56.500 --> 00:02:02.850 line:14%
-Each segment was reconstructed separately, then aligned using image matches and depth at the boundaries.
+00:01:56.250 --> 00:01:59.650 line:14%
+Each segment was reconstructed separately, then aligned.
 
-00:02:03.250 --> 00:02:08.500 line:14%
-The camera view follows the gold marker. Colors in the point cloud show elevation.
+00:02:00.050 --> 00:02:05.200 line:80%
+All six methods now share the same viewpoint and video frames, with RIFT at the top left.
+
+00:02:05.550 --> 00:02:08.650 line:80%
+Gold lines show each estimated camera path.
 
 00:02:09.300 --> 00:02:15.000 line:78%
 Across the seven segments, the visual estimate had a mean scale discrepancy of 8.45%.

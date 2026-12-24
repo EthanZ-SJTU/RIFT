@@ -48,6 +48,12 @@ function playFilm(at){
  })
 }
 film.controls=false;
+const initialTime=Number(new URLSearchParams(location.search).get('t'));
+if(initialTime>0&&chapters.some(b=>Number(b.dataset.at)===initialTime)){
+ highlightChapter(initialTime);
+ if(film.readyState>=1)film.currentTime=initialTime;
+ else pendingChapter=initialTime;
+}
 watch.onclick=()=>playFilm(film.ended?0:undefined);
 film.addEventListener('loadedmetadata',()=>{
  if(pendingChapter!==null){film.currentTime=pendingChapter;pendingChapter=null}
